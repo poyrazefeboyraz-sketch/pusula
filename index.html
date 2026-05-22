@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUSULA | Meslek Keşif & Kariyer Platformu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand {
+            font-family: 'Sora', sans-serif;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        :root {
+            --compass-navy: #0f172a;
+            --compass-gold: #f59e0b;
+            --compass-teal: #0d9488;
+            --compass-rose: #f43f5e;
+            --compass-indigo: #6366f1;
+        }
+
+        @keyframes compass-spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .mega-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px -10px rgba(15, 23, 42, 0.15);
+            padding: 20px;
+            display: none;
+            z-index: 999;
+            min-width: 480px;
+        }
+
+        .mega-menu.open {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mega-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mega-col-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #94a3b8;
+            padding: 4px 10px;
+            margin-bottom: 2px;
+        }
+
+        .mega-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+        }
+
+        .mega-item:hover {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+        }
+
+        .mega-item:hover .mega-item-icon {
+            transform: scale(1.1);
+        }
+
+        .mega-item-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+            transition: transform 0.15s ease;
+        }
+
+        .mega-item-text strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .mega-item-text span {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .mega-divider {
+            width: 1px;
+            background: #f1f5f9;
+            margin: 4px 4px;
+            flex-shrink: 0;
+        }
+
+        .nav-mega-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: 'Sora', sans-serif;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: none;
+            background: transparent;
+            position: relative;
+        }
+
+        .nav-mega-btn:hover,
+        .nav-mega-btn.active {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .nav-mega-btn .chevron {
+            font-size: 9px;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-mega-btn.open .chevron {
+            transform: rotate(180deg);
+        }
+
+        .compass-needle:hover {
+            animation: compass-spin 1.2s ease-in-out;
+        }
+
+        .mentor-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1.5px solid #e2e8f0;
+        }
+
+        .mentor-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.18);
+            border-color: #a5b4fc;
+        }
+
+        .slot-btn {
+            transition: all 0.15s ease;
+        }
+
+        .slot-btn:not(:disabled):hover {
+            background: #6366f1;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .slot-btn:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .watch-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            transition: all 0.2s ease;
+        }
+
+        .watch-btn:hover {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.5);
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feed-item {
+            animation: fadeSlideIn 0.35s ease forwards;
+        }
+
+        .badge-available {
+            background: linear-gradient(90deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+
+        .badge-full {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .mentor-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #134e4a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mentor-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(13, 148, 136, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 60% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 35%);
+        }
+
+        .video-player-mock {
+            background: #0f172a;
+            border-radius: 12px;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-player-mock::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(13, 148, 136, 0.2));
+        }
+
+        /* ===== AUTH EKRANI — Açık Tema ===== */
+        #auth-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: #e8eaf0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Hafif dekoratif arka plan — performans dostu, blur yok */
+        #auth-screen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(ellipse 600px 400px at 10% 20%, rgba(99, 102, 241, 0.14) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 350px at 90% 80%, rgba(13, 148, 136, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Izgara deseni — hafif */
+        #auth-screen::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(99, 102, 241, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        .auth-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 16px;
+            background: #f0f2f8;
+            border: 1px solid #d0d4e0;
+            border-radius: 24px;
+            padding: 36px 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 20px 60px -10px rgba(99, 102, 241, 0.12);
+            animation: authFadeIn 0.4s ease forwards;
+        }
+
+        @keyframes authFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 8px 0;
+            font-size: 13px;
+            font-weight: 700;
+            font-family: 'Sora', sans-serif;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+            color: #94a3b8;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .auth-tab.active {
+            background: #eef2ff;
+            color: #4f46e5;
+            box-shadow: inset 0 0 0 1px #c7d2fe;
+        }
+
+        .auth-input {
+            width: 100%;
+            background: #e8eaf2;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 11px 14px 11px 42px;
+            font-size: 13px;
+            color: #0f172a;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .auth-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .auth-input:focus {
+            border-color: #6366f1;
+            background: #f4f5fb;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .auth-input.error {
+            border-color: #f43f5e;
+            background: #fff1f2;
+        }
+
+        .auth-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Sora', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.35);
+        }
+
+        .auth-btn:hover {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.45);
+        }
+
+        .auth-btn:active {
+            transform: translateY(0);
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-error {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #e11d48;
+            display: none;
+            margin-bottom: 14px;
+        }
+
+        .auth-error.show {
+            display: block;
+        }
+
+        /* Input ikon rengi — açık temada koyu */
+        .auth-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Parola toggle */
+        .pass-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+
+        .pass-toggle:hover {
+            color: #475569;
+        }
+
+        /* Sınıf seçici */
+        .auth-select {
+            width: 100%;
+            background: #e8eaf2;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 11px 14px 11px 42px;
+            font-size: 13px;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.2s;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .auth-select:focus {
+            border-color: #6366f1;
+            background: #f4f5fb;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Çıkış animasyonu — blur'suz */
+        @keyframes authExit {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        #auth-screen.exiting {
+            animation: authExit 0.35s ease forwards;
+        }
+
+        /* Profil isim güncellemesi */
+        #profile-name-display {
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col relative">
+
+    <!-- ====================== AUTH EKRANI ====================== -->
+    <div id="auth-screen">
+        <div class="auth-card">
+            <!-- Logo -->
+            <div class="text-center mb-6">
+                <div
+                    class="inline-flex w-14 h-14 bg-gradient-to-br from-indigo-600 to-teal-600 rounded-2xl items-center justify-center shadow-lg shadow-indigo-200 mb-3">
+                    <i class="fa-solid fa-compass text-white text-2xl"></i>
+                </div>
+                <h1
+                    class="brand font-extrabold text-2xl tracking-tight bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-500 bg-clip-text text-transparent">
+                    PUSULA</h1>
+                <p class="text-xs text-slate-400 mt-1 font-medium">Meslek Keşif & Kariyer Platformu</p>
+            </div>
+
+            <!-- Tab Geçişi -->
+            <div class="flex gap-1 bg-slate-100 rounded-xl p-1 mb-6">
+                <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Giriş Yap</button>
+                <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Kayıt Ol</button>
+            </div>
+
+            <!-- Hata mesajı -->
+            <div class="auth-error" id="auth-error-msg"></div>
+
+            <!-- ===== GİRİŞ FORMU ===== -->
+            <div id="login-form">
+                <div class="space-y-4">
+                    <div>
+                        <label class="auth-label">E-posta</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope auth-icon"></i>
+                            <input type="email" id="login-email" class="auth-input" placeholder="ornek@okul.edu.tr"
+                                autocomplete="email">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="auth-label">Parola</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock auth-icon"></i>
+                            <input type="password" id="login-password" class="auth-input" placeholder="••••••••"
+                                autocomplete="current-password">
+                            <span class="pass-toggle" onclick="togglePass('login-password',this)"><i
+                                    class="fa-solid fa-eye"></i></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="remember-me" class="w-3.5 h-3.5 accent-indigo-500">
+                            <span class="text-slate-500">Beni hatırla</span>
+                        </label>
+                        <button class="text-indigo-600 hover:text-indigo-700 font-semibold"
+                            onclick="showForgotPassword()">Parolamı unuttum</button>
+                    </div>
+                </div>
+
+                <button class="auth-btn mt-6" id="login-btn" onclick="handleLogin()">
+                    <i class="fa-solid fa-compass mr-2"></i>Platforma Giriş Yap
+                </button>
+
+                <p class="text-center text-xs text-slate-400 mt-4">
+                    Hesabın yok mu?
+                    <button class="text-indigo-600 font-semibold hover:text-indigo-700"
+                        onclick="switchAuthTab('register')">Kayıt ol</button>
+                </p>
+            </div>
+
+            <!-- ===== KAYIT FORMU ===== -->
+            <div id="register-form" class="hidden">
+                <div class="space-y-3.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="auth-label">Ad</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user auth-icon"></i>
+                                <input type="text" id="reg-firstname" class="auth-input" placeholder="Adın">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="auth-label">Soyad</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-user auth-icon"></i>
+                                <input type="text" id="reg-lastname" class="auth-input" placeholder="Soyadın">
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="auth-label">E-posta</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope auth-icon"></i>
+                            <input type="email" id="reg-email" class="auth-input" placeholder="ornek@okul.edu.tr">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="auth-label">Okul</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-school auth-icon"></i>
+                            <input type="text" id="reg-school" class="auth-input" placeholder="Okulunun adı">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="auth-label">Sınıf</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-graduation-cap auth-icon"></i>
+                            <select id="reg-grade" class="auth-select">
+                                <option value="">Sınıfını seç</option>
+                                <option value="9">9. Sınıf</option>
+                                <option value="10">10. Sınıf</option>
+                                <option value="11">11. Sınıf</option>
+                                <option value="12">12. Sınıf</option>
+                                <option value="mezun">Mezun</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="auth-label">Parola</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock auth-icon"></i>
+                            <input type="password" id="reg-password" class="auth-input" placeholder="En az 6 karakter">
+                            <span class="pass-toggle" onclick="togglePass('reg-password',this)"><i
+                                    class="fa-solid fa-eye"></i></span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="auth-label">Parola Tekrar</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock auth-icon"></i>
+                            <input type="password" id="reg-password2" class="auth-input"
+                                placeholder="Parolanı tekrar gir">
+                            <span class="pass-toggle" onclick="togglePass('reg-password2',this)"><i
+                                    class="fa-solid fa-eye"></i></span>
+                        </div>
+                    </div>
+                    <label class="flex items-start gap-2.5 cursor-pointer mt-1">
+                        <input type="checkbox" id="reg-terms"
+                            class="w-3.5 h-3.5 mt-0.5 accent-indigo-500 flex-shrink-0">
+                        <span class="text-[11px] text-slate-500 leading-relaxed">
+                            <span class="text-indigo-600 font-semibold cursor-pointer">Kullanım Koşulları</span>'nı ve
+                            <span class="text-indigo-600 font-semibold cursor-pointer">Gizlilik Politikası</span>'nı
+                            okudum, kabul ediyorum.
+                        </span>
+                    </label>
+                </div>
+                <button class="auth-btn mt-5" id="register-btn" onclick="handleRegister()">
+                    <i class="fa-solid fa-user-plus mr-2"></i>Hesap Oluştur
+                </button>
+                <p class="text-center text-xs text-slate-400 mt-4">
+                    Zaten hesabın var mı?
+                    <button class="text-indigo-600 font-semibold hover:text-indigo-700"
+                        onclick="switchAuthTab('login')">Giriş yap</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================== NAVBAR ====================== -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div onclick="switchPage('home')" class="flex items-center gap-2.5 cursor-pointer select-none">
+                    <div
+                        class="compass-needle w-9 h-9 bg-gradient-to-br from-indigo-600 to-teal-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                        <i class="fa-solid fa-compass text-lg"></i>
+                    </div>
+                    <span
+                        class="brand font-extrabold text-xl tracking-tight bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-500 bg-clip-text text-transparent">PUSULA</span>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-1 relative" id="nav-links">
+
+                    <!-- Ana Akış — direkt -->
+                    <button onclick="switchPage('home')" id="nav-home" class="nav-mega-btn">
+                        <i class="fa-solid fa-house"></i> Ana Akış
+                    </button>
+
+                    <!-- Keşfet megamenü -->
+                    <div class="relative" id="mega-wrapper-discover">
+                        <button class="nav-mega-btn" id="mega-btn-discover" onclick="toggleMega('discover')">
+                            <i class="fa-solid fa-compass"></i> Keşfet
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="mega-menu" id="mega-discover">
+                            <div class="mega-col">
+                                <div class="mega-col-title">İçerikler</div>
+                                <div class="mega-item" onclick="switchPage('seminars'); closeMega()">
+                                    <div class="mega-item-icon" style="background:#eef2ff">
+                                        <i class="fa-solid fa-play-circle" style="color:#6366f1"></i>
+                                    </div>
+                                    <div class="mega-item-text">
+                                        <strong>Seminer Videoları</strong>
+                                        <span>Uzmanların mesleki gerçekleri</span>
+                                    </div>
+                                </div>
+                                <div class="mega-item" onclick="switchPage('hobbies'); closeMega()">
+                                    <div class="mega-item-icon" style="background:#fdf4ff">
+                                        <i class="fa-solid fa-palette" style="color:#a855f7"></i>
+                                    </div>
+                                    <div class="mega-item-text">
+                                        <strong>Hobiler & Kariyer</strong>
+                                        <span>Hobilerin mesleğe dönüşür</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topluluk megamenü -->
+                    <div class="relative" id="mega-wrapper-community">
+                        <button class="nav-mega-btn" id="mega-btn-community" onclick="toggleMega('community')">
+                            <i class="fa-solid fa-users"></i> Topluluk
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="mega-menu" id="mega-community">
+                            <div class="mega-col">
+                                <div class="mega-col-title">Bağlantılar</div>
+                                <div class="mega-item" onclick="switchPage('search'); closeMega()">
+                                    <div class="mega-item-icon" style="background:#f0fdf4">
+                                        <i class="fa-solid fa-magnifying-glass" style="color:#16a34a"></i>
+                                    </div>
+                                    <div class="mega-item-text">
+                                        <strong>Akran Ara</strong>
+                                        <span>Aynı hedefte akranlarını bul</span>
+                                    </div>
+                                </div>
+                                <div class="mega-item" onclick="switchPage('clubs'); closeMega()">
+                                    <div class="mega-item-icon" style="background:#fff7ed">
+                                        <i class="fa-solid fa-comments" style="color:#ea580c"></i>
+                                    </div>
+                                    <div class="mega-item-text">
+                                        <strong>Kulüpler</strong>
+                                        <span>Canlı fikir alışverişi odaları</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mentorlar — direkt -->
+                    <button onclick="switchPage('mentors')" id="nav-mentors" class="nav-mega-btn">
+                        <i class="fa-solid fa-mug-hot"></i> Mentorlar
+                    </button>
+
+                    <!-- Profilim megamenü -->
+                    <div class="relative" id="mega-wrapper-profile">
+                        <button class="nav-mega-btn" id="mega-btn-profile" onclick="toggleMega('profile')">
+                            <i class="fa-solid fa-user"></i> Profilim
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="mega-menu" id="mega-profile" style="min-width: 360px;">
+                            <div class="mega-col">
+                                <div class="mega-col-title">Hesabım</div>
+                                <div class="mega-item" onclick="switchPage('profile'); closeMega()">
+                                    <div class="mega-item-icon" style="background:#eef2ff">
+                                        <i class="fa-solid fa-id-card" style="color:#6366f1"></i>
+                                    </div>
+                                    <div class="mega-item-text">
+                                        <strong>Profilimi Görüntüle</strong>
+                                        <span>Herkese açık profil sayfan</span>
+                                    </div>
+                                </div>
+                                <div class="mega-item" onclick="switchPage('profile-edit'); closeMega()">
+                                    <div class="mega-item-icon" style="background:#f0fdf4">
+                                        <i class="fa-solid fa-user-pen" style="color:#16a34a"></i>
+                                    </div>
+                                    <div class="mega-item-text">
+                                        <strong>Profili Düzenle</strong>
+                                        <span>Bilgilerini ve ilgi alanlarını güncelle</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleNotifications()"
+                        class="relative p-2 text-slate-400 hover:text-slate-600 transition-all">
+                        <i class="fa-solid fa-bell text-xl"></i>
+                        <span id="notif-badge" class="absolute top-1 right-1 w-2 h-2 bg-rose-500 rounded-full"></span>
+                    </button>
+                    <div class="flex items-center gap-2 pl-2 border-l border-slate-200 cursor-pointer group relative"
+                        onclick="toggleUserMenu()">
+                        <img id="nav-avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-100"
+                            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=100"
+                            alt="Profil">
+                        <span class="hidden sm:block text-sm font-semibold text-slate-700"
+                            id="profile-name-display">Zeynep Aslan</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 hidden sm:block"></i>
+                        <!-- Dropdown -->
+                        <div id="user-menu"
+                            class="hidden absolute top-full right-0 mt-2 w-44 bg-white rounded-xl border border-slate-200 shadow-xl z-50 py-1 text-xs font-semibold overflow-hidden">
+                            <div class="px-3 py-2 border-b border-slate-100">
+                                <p class="font-bold text-slate-800" id="menu-display-name">Zeynep Aslan</p>
+                                <p class="text-slate-400 text-[11px]" id="menu-display-email">zeynep@pusula.app</p>
+                            </div>
+                            <button onclick="switchPage('profile-edit'); toggleUserMenu();"
+                                class="w-full text-left px-3 py-2.5 text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-user-pen"></i> Profili Düzenle
+                            </button>
+                            <div class="border-t border-slate-100 my-1"></div>
+                            <button onclick="handleLogout()"
+                                class="w-full text-left px-3 py-2.5 text-rose-600 hover:bg-rose-50 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBİL ALT NAV -->
+    <div
+        class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-40 flex justify-around py-2 shadow-lg text-[9px]">
+        <button onclick="switchPage('home')" class="flex flex-col items-center text-indigo-600 gap-0.5"><i
+                class="fa-solid fa-house text-base"></i>Akış</button>
+        <button onclick="switchPage('search')" class="flex flex-col items-center text-slate-500 gap-0.5"><i
+                class="fa-solid fa-magnifying-glass text-base"></i>Ara</button>
+        <button onclick="switchPage('seminars')" class="flex flex-col items-center text-slate-500 gap-0.5"><i
+                class="fa-solid fa-play-circle text-base"></i>Video</button>
+        <button onclick="switchPage('mentors')" class="flex flex-col items-center text-slate-500 gap-0.5"><i
+                class="fa-solid fa-mug-hot text-base"></i>Mentor</button>
+        <button onclick="switchPage('hobbies')" class="flex flex-col items-center text-slate-500 gap-0.5"><i
+                class="fa-solid fa-palette text-base"></i>Hobi</button>
+        <button onclick="switchPage('clubs')" class="flex flex-col items-center text-slate-500 gap-0.5"><i
+                class="fa-solid fa-users text-base"></i>Kulüp</button>
+        <button onclick="switchPage('profile')" class="flex flex-col items-center text-slate-500 gap-0.5"><i
+                class="fa-solid fa-user text-base"></i>Profil</button>
+    </div>
+
+    <!-- ====================== ANA İÇERİK ====================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full mb-16 lg:mb-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- SOL PANEL -->
+            <aside class="lg:col-span-3 space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <div class="h-20 bg-gradient-to-r from-indigo-500 via-teal-500 to-amber-400"></div>
+                    <div class="px-5 pb-5 -mt-10 text-center">
+                        <img id="sidebar-avatar"
+                            class="w-20 h-20 rounded-2xl object-cover mx-auto ring-4 ring-white shadow-md"
+                            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=200"
+                            alt="Profil">
+                        <h2 class="mt-3 font-bold text-lg text-slate-900" id="sidebar-name">Zeynep Aslan</h2>
+                        <p class="text-xs text-slate-500 font-medium" id="sidebar-grade">10. Sınıf Öğrencisi</p>
+                        <p
+                            class="mt-2 text-xs text-indigo-600 bg-indigo-50 py-1 px-3 rounded-full inline-block font-semibold">
+                            #KariyerArayışı #GelecekUfku</p>
+                    </div>
+                    <div class="border-t border-slate-100 p-4 text-xs font-medium text-slate-500 space-y-2">
+                        <div class="flex justify-between"><span>Ağındaki Aktif Akranlar</span><span
+                                class="text-indigo-600 font-bold">312</span></div>
+                        <div class="flex justify-between"><span>Takip Edilen Sektörler</span><span
+                                class="text-indigo-600 font-bold">10</span></div>
+                        <div class="flex justify-between"><span>Tamamlanan Mentor Görüşmesi</span><span
+                                class="text-teal-600 font-bold">2</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <h3 class="font-bold text-sm text-slate-900 mb-3">İncelenen Sektörler</h3>
+                    <div class="space-y-2 text-xs font-semibold">
+                        <div class="px-2 py-1.5 bg-emerald-50 text-emerald-700 rounded-lg">#Biyoteknoloji</div>
+                        <div class="px-2 py-1.5 bg-sky-50 text-sky-700 rounded-lg">#Nanobilim</div>
+                        <div class="px-2 py-1.5 bg-cyan-50 text-cyan-700 rounded-lg">#Astrofizik</div>
+                        <div class="px-2 py-1.5 bg-amber-50 text-amber-700 rounded-lg">#Matematik</div>
+                        <div class="px-2 py-1.5 bg-violet-50 text-violet-700 rounded-lg">#YazılımMühendisliği</div>
+                        <div class="px-2 py-1.5 bg-rose-50 text-rose-700 rounded-lg">#TıpDünyası</div>
+                        <div class="px-2 py-1.5 bg-fuchsia-50 text-fuchsia-700 rounded-lg">#GörselSanatlar &
+                            DijitalÇizim</div>
+                        <div class="px-2 py-1.5 bg-purple-50 text-purple-700 rounded-lg">#MüzikProdüksiyonu</div>
+                        <div class="px-2 py-1.5 bg-orange-50 text-orange-700 rounded-lg">#GastronomiMutfak</div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-indigo-600 to-teal-600 rounded-2xl p-4 shadow-sm text-white">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-mug-hot text-amber-300"></i>
+                        <span class="font-bold text-xs">Yaklaşan Buluşman</span>
+                    </div>
+                    <p class="font-bold text-sm">Dr. Aslı Demir</p>
+                    <p class="text-[11px] text-indigo-100">Biyoteknoloji • Salı, 10:00</p>
+                    <div class="mt-3 bg-white/20 rounded-xl px-3 py-1.5 text-xs font-semibold text-center">30 dk Kahve
+                        Buluşması ☕</div>
+                </div>
+            </aside>
+
+            <!-- ORTA PANEL -->
+            <section class="lg:col-span-6 space-y-6">
+
+                <!-- ===== 1. ANA SAYFA ===== -->
+                <div id="page-home" class="page active space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <div class="flex gap-3">
+                            <img id="post-avatar" class="w-10 h-10 rounded-xl object-cover"
+                                src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=100"
+                                alt="">
+                            <input type="text" id="post-input"
+                                placeholder="Aklındaki mesleklerin artılarını eksilerini akranlarına sor veya fikir paylaş..."
+                                class="w-full bg-slate-50 border border-slate-100 rounded-xl px-4 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                        </div>
+                        <div class="flex justify-between items-center mt-4 pt-3 border-t border-slate-100">
+                            <span class="text-xs text-slate-400"><i
+                                    class="fa-solid fa-compass mr-1 text-indigo-400"></i> Meslek seçerken gerçek
+                                deneyimler önemlidir.</span>
+                            <button onclick="createPost()"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs py-2 px-5 rounded-xl shadow-md transition-all">Paylaş</button>
+                        </div>
+                    </div>
+
+                    <div id="feed-container" class="space-y-6">
+                        <div class="feed-item bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div class="flex gap-3">
+                                <img class="w-10 h-10 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-bold text-sm text-slate-900">Arda Yılmaz</h4>
+                                        <span
+                                            class="text-[10px] text-teal-600 bg-teal-50 font-bold px-2 py-0.5 rounded">11.
+                                            Sınıf</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500">Fen Lisesi • 10 dakika önce</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Tıp okumayı çok istiyordum ama nöbet
+                                süreleri ve çalışma yoğunluğu (dezavantajları) gözümü korkutuyor. Biyoteknoloji
+                                seminerini izleyince o tarafın araştırma laboratuvarı imkanları daha cazip gelmeye
+                                başladı. Kararsızım.</p>
+                            <div
+                                class="flex justify-between items-center pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                                <button onclick="toggleLike(this, 12)"
+                                    class="flex items-center gap-1 hover:text-indigo-600"><i
+                                        class="fa-regular fa-thumbs-up"></i> Fikir Verici (12)</button>
+                                <span>3 Yorum</span>
+                            </div>
+                        </div>
+
+                        <div class="feed-item bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div class="flex gap-3">
+                                <img class="w-10 h-10 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-bold text-sm text-slate-900">Mert Savaş</h4>
+                                        <span
+                                            class="text-[10px] text-blue-600 bg-blue-50 font-bold px-2 py-0.5 rounded">12.
+                                            Sınıf</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500">Anadolu Lisesi • 45 dakika önce</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Nanobilim seminerindeki "temiz oda
+                                laboratuvarlarına bağımlılık" maddesi çok gerçekçiydi. Türkiye'de bu imkanı tam
+                                anlamıyla sunan kaç tane üniversite veya kurum var? Tercih listeme eklemeden önce bunu
+                                iyi araştırmam gerekecek. 🔬</p>
+                            <div
+                                class="flex justify-between items-center pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                                <button onclick="toggleLike(this, 8)"
+                                    class="flex items-center gap-1 hover:text-indigo-600"><i
+                                        class="fa-regular fa-thumbs-up"></i> Fikir Verici (8)</button>
+                                <span>1 Yorum</span>
+                            </div>
+                        </div>
+
+                        <div class="feed-item bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div class="flex gap-3">
+                                <img class="w-10 h-10 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-bold text-sm text-slate-900">Ece Tan</h4>
+                                        <span
+                                            class="text-[10px] text-amber-600 bg-amber-50 font-bold px-2 py-0.5 rounded">10.
+                                            Sınıf</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500">Fen Lisesi • 2 saat önce</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Matematik bölümünü sadece öğretmenlik
+                                olarak düşünüyordum ama bugünkü veri kriptolojisi detayları ufkumu açtı. Yapay zekanın
+                                temelinin saf matematik formülleri olduğunu canlı yayındaki hocadan duymak kararlarımı
+                                değiştirebilir. 📊</p>
+                            <div
+                                class="flex justify-between items-center pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                                <button onclick="toggleLike(this, 19)"
+                                    class="flex items-center gap-1 hover:text-indigo-600"><i
+                                        class="fa-regular fa-thumbs-up"></i> Fikir Verici (19)</button>
+                                <span>5 Yorum</span>
+                            </div>
+                        </div>
+
+                        <div class="feed-item bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div class="flex gap-3">
+                                <img class="w-10 h-10 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-bold text-sm text-slate-900">Melis Aydın</h4>
+                                        <span
+                                            class="text-[10px] text-fuchsia-600 bg-fuchsia-50 font-bold px-2 py-0.5 rounded">11.
+                                            Sınıf</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500">Güzel Sanatlar Lisesi • 3 saat önce</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Dijital İllüstrasyon ve 3D Animasyon
+                                alanının avantajı küresel oyun stüdyolarına evden (freelance) iş yapabilmek. Ancak en
+                                büyük dezavantajı yapay zeka araçlarının sektörü çok hızlı dönüştürmesi ve bitmek
+                                bilmeyen revizyon süreçleri yüzünden yaşanan uykusuz geceler. Sanat kulübünde bunu
+                                tartışıyoruz. 🎨</p>
+                            <div
+                                class="flex justify-between items-center pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                                <button onclick="toggleLike(this, 25)"
+                                    class="flex items-center gap-1 hover:text-indigo-600"><i
+                                        class="fa-regular fa-thumbs-up"></i> Fikir Verici (25)</button>
+                                <span>7 Yorum</span>
+                            </div>
+                        </div>
+
+                        <div class="feed-item bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                            <div class="flex gap-3">
+                                <img class="w-10 h-10 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-bold text-sm text-slate-900">Kaan Öztürk</h4>
+                                        <span
+                                            class="text-[10px] text-purple-600 bg-purple-50 font-bold px-2 py-0.5 rounded">12.
+                                            Sınıf</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-500">Anadolu Lisesi • 5 saat önce</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Müzik Teknolojileri ve Ses Mühendisliği
+                                düşünenler için: Reklam, film ve oyun sektöründe inanılmaz bir ses tasarımcısı açığı var
+                                (avantaj). Fakat stüdyo donanımlarının döviz kuru yüzünden aşırı pahalı olması ve ilk
+                                yıllarda network bulana kadar istikrarlı bir gelir elde edememek çok yıpratıcı
+                                (dezavantaj). 🎧</p>
+                            <div
+                                class="flex justify-between items-center pt-3 border-t border-slate-100 text-xs font-semibold text-slate-500">
+                                <button onclick="toggleLike(this, 14)"
+                                    class="flex items-center gap-1 hover:text-indigo-600"><i
+                                        class="fa-regular fa-thumbs-up"></i> Fikir Verici (14)</button>
+                                <span>2 Yorum</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 2. AKRAN ARAMA ===== -->
+                <div id="page-search" class="page space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">Hedeflediğin Meslektaşlarını Bul</h3>
+                        <p class="text-xs text-slate-500 mb-4">Seninle aynı alanların artı ve eksilerini araştıran
+                            akranlarınla iletişim kur.</p>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                            <input type="text" id="search-input" oninput="filterNetwork()"
+                                placeholder="Arama yapın: Yazılım, Tıp, Astrofizik, Sanat, Çizim, Müzik, Gastronomi..."
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="student-grid">
+                        <div class="student-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
+                            data-tags="tıp biyoteknoloji arda yılmaz">
+                            <div class="flex gap-3">
+                                <img class="w-12 h-12 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Arda Yılmaz</h4>
+                                    <p class="text-[11px] text-slate-500">İzmir Fen - 11. Sınıf</p>
+                                    <span
+                                        class="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded mt-1 inline-block font-semibold">#Tıp
+                                        #Biyoteknoloji</span>
+                                </div>
+                            </div>
+                            <button onclick="connectStudent(this)"
+                                class="w-full mt-4 border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs py-2 rounded-xl font-semibold transition-all">
+                                <i class="fa-solid fa-user-plus mr-1"></i> Bağlantı Kur
+                            </button>
+                        </div>
+
+                        <div class="student-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
+                            data-tags="nanobilim astrofizik canan kaya">
+                            <div class="flex gap-3">
+                                <img class="w-12 h-12 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Canan Kaya</h4>
+                                    <p class="text-[11px] text-slate-500">Kabataş Erkek - 10. Sınıf</p>
+                                    <span
+                                        class="text-[10px] bg-sky-50 text-sky-600 px-2 py-0.5 rounded mt-1 inline-block font-semibold">#Nanobilim
+                                        #Astrofizik</span>
+                                </div>
+                            </div>
+                            <button onclick="connectStudent(this)"
+                                class="w-full mt-4 border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs py-2 rounded-xl font-semibold transition-all">
+                                <i class="fa-solid fa-user-plus mr-1"></i> Bağlantı Kur
+                            </button>
+                        </div>
+
+                        <div class="student-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
+                            data-tags="yazılım mühendisliği mert savaş">
+                            <div class="flex gap-3">
+                                <img class="w-12 h-12 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Mert Savaş</h4>
+                                    <p class="text-[11px] text-slate-500">Atatürk Anadolu - 12. Sınıf</p>
+                                    <span
+                                        class="text-[10px] bg-violet-50 text-violet-700 px-2 py-0.5 rounded mt-1 inline-block font-semibold">#Yazılım
+                                        #RemoteÇalışma</span>
+                                </div>
+                            </div>
+                            <button onclick="connectStudent(this)"
+                                class="w-full mt-4 border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs py-2 rounded-xl font-semibold transition-all">
+                                <i class="fa-solid fa-user-plus mr-1"></i> Bağlantı Kur
+                            </button>
+                        </div>
+
+                        <div class="student-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
+                            data-tags="matematik finans veri bilimi ece tan">
+                            <div class="flex gap-3">
+                                <img class="w-12 h-12 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Ece Tan</h4>
+                                    <p class="text-[11px] text-slate-500">Ankara Fen - 10. Sınıf</p>
+                                    <span
+                                        class="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded mt-1 inline-block font-semibold">#Matematik
+                                        #VeriBilimi</span>
+                                </div>
+                            </div>
+                            <button onclick="connectStudent(this)"
+                                class="w-full mt-4 border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs py-2 rounded-xl font-semibold transition-all">
+                                <i class="fa-solid fa-user-plus mr-1"></i> Bağlantı Kur
+                            </button>
+                        </div>
+
+                        <div class="student-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
+                            data-tags="sanat çizim animasyon illüstrasyon melis aydın">
+                            <div class="flex gap-3">
+                                <img class="w-12 h-12 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Melis Aydın</h4>
+                                    <p class="text-[11px] text-slate-500">Pera Güzel Sanatlar - 11. Sınıf</p>
+                                    <span
+                                        class="text-[10px] bg-fuchsia-50 text-fuchsia-700 px-2 py-0.5 rounded mt-1 inline-block font-semibold">#DijitalÇizim
+                                        #Animasyon</span>
+                                </div>
+                            </div>
+                            <button onclick="connectStudent(this)"
+                                class="w-full mt-4 border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs py-2 rounded-xl font-semibold transition-all">
+                                <i class="fa-solid fa-user-plus mr-1"></i> Bağlantı Kur
+                            </button>
+                        </div>
+
+                        <div class="student-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between"
+                            data-tags="müzik ses mühendisliği prodüksiyon kaan öztürk">
+                            <div class="flex gap-3">
+                                <img class="w-12 h-12 rounded-xl object-cover"
+                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100"
+                                    alt="">
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900">Kaan Öztürk</h4>
+                                    <p class="text-[11px] text-slate-500">Kadıköy Anadolu - 12. Sınıf</p>
+                                    <span
+                                        class="text-[10px] bg-purple-50 text-purple-700 px-2 py-0.5 rounded mt-1 inline-block font-semibold">#MüzikTeknolojileri
+                                        #SES</span>
+                                </div>
+                            </div>
+                            <button onclick="connectStudent(this)"
+                                class="w-full mt-4 border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs py-2 rounded-xl font-semibold transition-all">
+                                <i class="fa-solid fa-user-plus mr-1"></i> Bağlantı Kur
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 3. SEMİNER VİDEOLARI ===== -->
+                <div id="page-seminars" class="page space-y-6">
+                    <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 text-white shadow-md">
+                        <h3 class="font-bold text-xl mb-1">Mesleklerin Gerçek Yüzü — Seminer Arşivi 🎬</h3>
+                        <p class="text-xs text-indigo-100">Sahadaki uzmanlar tarafından hazırlanan seminer kayıtlarını
+                            dilediğin zaman izle. Her video mesleklerin parlak avantajlarını ve gizlenen
+                            dezavantajlarını tarafsızca aktarıyor.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div
+                            class="bg-white rounded-2xl border-l-4 border-l-emerald-500 border border-slate-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-start flex-wrap gap-2">
+                                <span
+                                    class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded">Biyoteknoloji
+                                    & Genetik</span>
+                                <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1"><i
+                                        class="fa-solid fa-film text-indigo-400"></i> 42 dk • 1.8K izlenme</span>
+                            </div>
+                            <h4 class="font-bold text-base text-slate-900">Biyoteknoloji Sektöründe Mühendis Olmak</h4>
+                            <div
+                                class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="text-emerald-700"><strong class="block">➕ Avantajları:</strong> Küresel iş
+                                    imkanı, kanser ve gen tedavilerinde öncü rol, küresel fon destekleri.</div>
+                                <div class="text-rose-700"><strong class="block">➖ Dezavantajları:</strong> Yıllar süren
+                                    başarısız laboratuvar süreçleri, yüksek sabır eşiği ve yoğun evrak bürokrasisi.
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 flex-wrap gap-2">
+                                <span class="text-[11px] text-slate-400">Yayıncı: Dr. Aslı Demir (Ar-Ge Müdürü)</span>
+                                <button
+                                    onclick="openVideoModal('Biyoteknoloji Sektöründe Mühendis Olmak', 'Dr. Aslı Demir', '42 dk')"
+                                    class="watch-btn text-white font-semibold text-xs py-1.5 px-4 rounded-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-play"></i> Kaydı İzle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl border-l-4 border-l-sky-500 border border-slate-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-start flex-wrap gap-2">
+                                <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-1 rounded">Nanobilim &
+                                    Malzeme Teknolojileri</span>
+                                <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1"><i
+                                        class="fa-solid fa-film text-indigo-400"></i> 55 dk • 940 izlenme</span>
+                            </div>
+                            <h4 class="font-bold text-base text-slate-900">Nanoteknoloji ve Akıllı Malzemeler:
+                                Laboratuvardan Sanayiye</h4>
+                            <div
+                                class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="text-emerald-700"><strong class="block">➕ Avantajları:</strong> Savunma ve
+                                    uzay sanayiinde devasa bütçeli projeler, geleceğin en inovatif multidisipliner
+                                    mesleği olması.</div>
+                                <div class="text-rose-700"><strong class="block">➖ Dezavantajları:</strong> Çok pahalı
+                                    temiz oda laboratuvarlarına bağımlılık, yerli sanayideki fabrika uygulama
+                                    sahalarının henüz kısıtlı olması.</div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 flex-wrap gap-2">
+                                <span class="text-[11px] text-slate-400">Yayıncı: Doç. Dr. Murat Aksoy</span>
+                                <button
+                                    onclick="openVideoModal('Nanoteknoloji ve Akıllı Malzemeler', 'Doç. Dr. Murat Aksoy', '55 dk')"
+                                    class="watch-btn text-white font-semibold text-xs py-1.5 px-4 rounded-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-play"></i> Kaydı İzle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl border-l-4 border-l-cyan-500 border border-slate-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-start flex-wrap gap-2">
+                                <span
+                                    class="bg-cyan-50 text-cyan-700 text-[10px] font-bold px-2 py-1 rounded">Astrofizik
+                                    (Temel Fizik)</span>
+                                <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1"><i
+                                        class="fa-solid fa-film text-indigo-400"></i> 38 dk • 2.1K izlenme</span>
+                            </div>
+                            <h4 class="font-bold text-base text-slate-900">Akademide Temel Bilimci Olmak: Astrofizik
+                                Yolculuğu</h4>
+                            <div
+                                class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="text-emerald-700"><strong class="block">➕ Avantajları:</strong> Evrenin
+                                    sırlarını çözme hazzı, uluslararası teleskop gözlem projeleri.</div>
+                                <div class="text-rose-700"><strong class="block">➖ Dezavantajları:</strong>
+                                    Üniversitelerde kadro bulma zorluğu, ömür boyu bilgisayar başında veri temizleme.
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 flex-wrap gap-2">
+                                <span class="text-[11px] text-slate-400">Yayıncı: Can Berkcan (Fizik
+                                    Araştırmacısı)</span>
+                                <button onclick="openVideoModal('Astrofizik Yolculuğu', 'Can Berkcan', '38 dk')"
+                                    class="watch-btn text-white font-semibold text-xs py-1.5 px-4 rounded-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-play"></i> Kaydı İzle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl border-l-4 border-l-amber-500 border border-slate-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-start flex-wrap gap-2">
+                                <span
+                                    class="bg-amber-50 text-amber-700 text-[10px] font-bold px-2 py-1 rounded">Matematik
+                                    (Veri & Finans)</span>
+                                <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1"><i
+                                        class="fa-solid fa-film text-indigo-400"></i> 47 dk • 3.4K izlenme</span>
+                            </div>
+                            <h4 class="font-bold text-base text-slate-900">Sadece Öğretmenlik Değil: Kriptoloji ve Veri
+                                Matematiği</h4>
+                            <div
+                                class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="text-emerald-700"><strong class="block">➕ Avantajları:</strong> Yapay zeka,
+                                    veri bilimi ve siber güvenlikte aranan analitik zihin olmak.</div>
+                                <div class="text-rose-700"><strong class="block">➖ Dezavantajları:</strong> Aşırı soyut
+                                    düşünme yükü, zihinsel tükenmişlik oranının yüksekliği.</div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 flex-wrap gap-2">
+                                <span class="text-[11px] text-slate-400">Yayıncı: Prof. Dr. Tarık Şahin</span>
+                                <button
+                                    onclick="openVideoModal('Kriptoloji ve Veri Matematiği', 'Prof. Dr. Tarık Şahin', '47 dk')"
+                                    class="watch-btn text-white font-semibold text-xs py-1.5 px-4 rounded-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-play"></i> Kaydı İzle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl border-l-4 border-l-violet-500 border border-slate-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-start flex-wrap gap-2">
+                                <span
+                                    class="bg-violet-50 text-violet-700 text-[10px] font-bold px-2 py-1 rounded">Yazılım
+                                    Mühendisliği</span>
+                                <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1"><i
+                                        class="fa-solid fa-film text-indigo-400"></i> 61 dk • 5.7K izlenme</span>
+                            </div>
+                            <h4 class="font-bold text-base text-slate-900">Yazılım Sektörünün Görünmeyen Yüzü: Ekran
+                                Arkası Hayat</h4>
+                            <div
+                                class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="text-emerald-700"><strong class="block">➕ Avantajları:</strong> Uzaktan
+                                    (Remote) çalışma özgürlüğü, küresel gelir potansiyeli.</div>
+                                <div class="text-rose-700"><strong class="block">➖ Dezavantajları:</strong> Durmaksızın
+                                    değişen teknolojileri her gün öğrenme stresi.</div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 flex-wrap gap-2">
+                                <span class="text-[11px] text-slate-400">Yayıncı: Selin Aktaş (Senior Developer)</span>
+                                <button onclick="openVideoModal('Ekran Arkası Hayat: Yazılım', 'Selin Aktaş', '61 dk')"
+                                    class="watch-btn text-white font-semibold text-xs py-1.5 px-4 rounded-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-play"></i> Kaydı İzle
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-2xl border-l-4 border-l-rose-500 border border-slate-200 p-5 shadow-sm space-y-3">
+                            <div class="flex justify-between items-start flex-wrap gap-2">
+                                <span class="bg-rose-50 text-rose-700 text-[10px] font-bold px-2 py-1 rounded">Tıp
+                                    Dünyası & Cerrahlık</span>
+                                <span class="text-[11px] text-slate-500 font-semibold flex items-center gap-1"><i
+                                        class="fa-solid fa-film text-indigo-400"></i> 53 dk • 4.2K izlenme</span>
+                            </div>
+                            <h4 class="font-bold text-base text-slate-900">Kutsal Mesleğin Ağır Bedelleri: Tıp ve
+                                Hastane Gerçekleri</h4>
+                            <div
+                                class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                <div class="text-emerald-700"><strong class="block">➕ Avantajları:</strong> Doğrudan
+                                    insan hayatı kurtarma hazzı, yüksek toplumsal saygınlık.</div>
+                                <div class="text-rose-700"><strong class="block">➖ Dezavantajları:</strong> 36 saati
+                                    bulabilen uykusuz nöbetler, TUS sınavı baskısı.</div>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 flex-wrap gap-2">
+                                <span class="text-[11px] text-slate-400">Yayıncı: Dr. Esra Yücel (Beyin Cerrahı)</span>
+                                <button onclick="openVideoModal('Tıp ve Hastane Gerçekleri', 'Dr. Esra Yücel', '53 dk')"
+                                    class="watch-btn text-white font-semibold text-xs py-1.5 px-4 rounded-xl flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-play"></i> Kaydı İzle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-100 pb-2">
+                            <i class="fa-solid fa-comments text-indigo-600"></i>
+                            <h3 class="font-bold text-sm text-slate-900">Soru Gönder (Sonraki Seminere Dahil Edilecek)
+                            </h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Hangi
+                                        Sektörün Uzmanına?</label>
+                                    <select id="seminar-select"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none">
+                                        <option value="Biyoteknoloji">🧬 Biyoteknoloji (Dr. Aslı)</option>
+                                        <option value="Nanobilim">🔬 Nanobilim (Doç. Murat)</option>
+                                        <option value="Astrofizik">🌌 Astrofizik (Can Bey)</option>
+                                        <option value="Matematik">📐 Matematik (Prof. Tarık)</option>
+                                        <option value="Yazılım">💻 Yazılım Mühendisliği (Selin Hanım)</option>
+                                        <option value="Tıp">🩺 Tıp ve Cerrahlık (Dr. Esra)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Merak
+                                        Ettiğin Taraf</label>
+                                    <select id="seminar-type"
+                                        class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none">
+                                        <option value="Dezavantaj">Bu mesleğin en zor, çekilmez yanı nedir?</option>
+                                        <option value="Avantaj">Bu mesleği seçmek için en büyük motivasyon ne olmalı?
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <textarea id="seminar-text" rows="2"
+                                placeholder="Seçtiğin mesleğin uzmanına ne sormak istersin?"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none resize-none"></textarea>
+                            <button onclick="sendQuestionToSeminar()"
+                                class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs py-2 rounded-xl shadow-sm transition-all">Soruyu
+                                Gönder</button>
+                        </div>
+                        <div id="live-chat-box" class="pt-3 border-t border-slate-100 hidden">
+                            <p class="text-[11px] font-semibold text-slate-400 mb-2">Gönderilen Sorularım</p>
+                            <div id="seminar-my-questions" class="space-y-2 text-xs"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 4. MENTOR BULUŞMALARI ===== -->
+                <div id="page-mentors" class="page space-y-6">
+                    <div class="mentor-hero rounded-2xl p-6 text-white shadow-lg relative">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span
+                                    class="bg-amber-400/20 border border-amber-400/30 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-full">☕
+                                    Kahve Buluşmaları</span>
+                                <span
+                                    class="bg-teal-400/20 border border-teal-400/30 text-teal-300 text-[10px] font-bold px-2.5 py-1 rounded-full">30
+                                    Dakika • Ücretsiz</span>
+                            </div>
+                            <h3 class="font-extrabold text-2xl mb-2 leading-tight">Uzmanlarla Birebir<br>Sohbet Et</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">Her hafta sektör profesyonelleri 30
+                                dakikalarını sana ayırıyor.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4" id="mentor-list">
+                        <div class="mentor-card bg-white rounded-2xl p-5 shadow-sm space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="relative flex-shrink-0">
+                                    <img class="w-16 h-16 rounded-2xl object-cover ring-2 ring-emerald-200"
+                                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150"
+                                        alt="Dr. Aslı Demir">
+                                    <span
+                                        class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white"></span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-2 flex-wrap">
+                                        <div>
+                                            <h4 class="font-bold text-base text-slate-900">Dr. Aslı Demir</h4>
+                                            <p class="text-xs text-slate-500">Ar-Ge Müdürü · BioGenTech A.Ş.</p>
+                                        </div>
+                                        <span
+                                            class="badge-available text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">✦
+                                            Müsait</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span
+                                            class="bg-emerald-50 text-emerald-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#Biyoteknoloji</span>
+                                        <span
+                                            class="bg-emerald-50 text-emerald-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#GenMühendisliği</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p
+                                class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                "Lise yıllarımda biyoloji ve kimyayı severdim ama biyoteknolojinin ne olduğunu
+                                bilmiyordum. Seninle tam bu soruyu konuşabiliriz."</p>
+                            <div class="border-t border-slate-100 pt-3">
+                                <p class="text-[11px] font-bold text-slate-500 mb-2 flex items-center gap-1.5"><i
+                                        class="fa-regular fa-calendar text-indigo-400"></i> Bu Haftaki Müsait Slotlar
+                                </p>
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-3">
+                                    <button onclick="bookSlot(this, 'Dr. Aslı Demir', 'Salı 10:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Sal
+                                        10:00</button>
+                                    <button onclick="bookSlot(this, 'Dr. Aslı Demir', 'Salı 14:30')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Sal
+                                        14:30</button>
+                                    <button disabled
+                                        class="slot-btn text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-slate-100">Çar
+                                        11:00</button>
+                                    <button onclick="bookSlot(this, 'Dr. Aslı Demir', 'Cuma 16:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Cum
+                                        16:00</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mentor-card bg-white rounded-2xl p-5 shadow-sm space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="relative flex-shrink-0">
+                                    <img class="w-16 h-16 rounded-2xl object-cover ring-2 ring-sky-200"
+                                        src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=150"
+                                        alt="Doç. Dr. Murat Aksoy">
+                                    <span
+                                        class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white"></span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-2 flex-wrap">
+                                        <div>
+                                            <h4 class="font-bold text-base text-slate-900">Doç. Dr. Murat Aksoy</h4>
+                                            <p class="text-xs text-slate-500">Nano Malzemeler Lab. Direktörü · İTÜ</p>
+                                        </div>
+                                        <span
+                                            class="badge-available text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">✦
+                                            Müsait</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span
+                                            class="bg-sky-50 text-sky-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#Nanobilim</span>
+                                        <span
+                                            class="bg-sky-50 text-sky-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#TÜBİTAK</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p
+                                class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                "Nanobilim için hangi liselerin hangi dersleri iyi görmesi gerekir? Türkiye'de hangi
+                                üniversiteler gerçekten iyi laboratuvar imkanı sunuyor?"</p>
+                            <div class="border-t border-slate-100 pt-3">
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-3">
+                                    <button disabled
+                                        class="slot-btn text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-slate-100">Sal
+                                        09:00</button>
+                                    <button onclick="bookSlot(this, 'Doç. Dr. Murat Aksoy', 'Perşembe 13:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Per
+                                        13:00</button>
+                                    <button onclick="bookSlot(this, 'Doç. Dr. Murat Aksoy', 'Perşembe 15:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Per
+                                        15:00</button>
+                                    <button disabled
+                                        class="slot-btn text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-slate-100">Cum
+                                        10:00</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mentor-card bg-white rounded-2xl p-5 shadow-sm space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="relative flex-shrink-0">
+                                    <img class="w-16 h-16 rounded-2xl object-cover ring-2 ring-violet-200"
+                                        src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=150"
+                                        alt="Selin Aktaş">
+                                    <span
+                                        class="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-400 rounded-full border-2 border-white"></span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-2 flex-wrap">
+                                        <div>
+                                            <h4 class="font-bold text-base text-slate-900">Selin Aktaş</h4>
+                                            <p class="text-xs text-slate-500">Senior Full-Stack Developer · Berlin</p>
+                                        </div>
+                                        <span
+                                            class="bg-amber-50 text-amber-700 text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">2
+                                            slot kaldı</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span
+                                            class="bg-violet-50 text-violet-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#YazılımMühendisliği</span>
+                                        <span
+                                            class="bg-violet-50 text-violet-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#YurtdışıKariyer</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p
+                                class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                "Yazılımın gerçekten ne olduğunu okul hiç öğretmedi. Lise yıllarında neler yapabilirsin,
+                                hangi projelere başlamalısın anlatırım."</p>
+                            <div class="border-t border-slate-100 pt-3">
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-3">
+                                    <button disabled
+                                        class="slot-btn text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-slate-100">Pzt
+                                        17:00</button>
+                                    <button disabled
+                                        class="slot-btn text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-slate-100">Sal
+                                        17:00</button>
+                                    <button onclick="bookSlot(this, 'Selin Aktaş', 'Çarşamba 19:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Çar
+                                        19:00</button>
+                                    <button onclick="bookSlot(this, 'Selin Aktaş', 'Cuma 20:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Cum
+                                        20:00</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mentor-card bg-white rounded-2xl p-5 shadow-sm space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="relative flex-shrink-0">
+                                    <img class="w-16 h-16 rounded-2xl object-cover ring-2 ring-rose-200"
+                                        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=150"
+                                        alt="Dr. Esra Yücel">
+                                    <span
+                                        class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white"></span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-start justify-between gap-2 flex-wrap">
+                                        <div>
+                                            <h4 class="font-bold text-base text-slate-900">Dr. Esra Yücel</h4>
+                                            <p class="text-xs text-slate-500">Beyin Cerrahı · Hacettepe Üniversitesi</p>
+                                        </div>
+                                        <span
+                                            class="badge-available text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap">✦
+                                            Müsait</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1.5 mt-2">
+                                        <span
+                                            class="bg-rose-50 text-rose-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#Tıp</span>
+                                        <span
+                                            class="bg-rose-50 text-rose-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">#TUS</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p
+                                class="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                "Tıp okumanın gerçek bedeli nedir, nöbetlerde nasıl hissediyorsun, TUS'a nasıl
+                                hazırlanılır — kimsenin sana söylemediği şeyleri konuşabiliriz."</p>
+                            <div class="border-t border-slate-100 pt-3">
+                                <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 mb-3">
+                                    <button onclick="bookSlot(this, 'Dr. Esra Yücel', 'Pazartesi 18:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Pzt
+                                        18:00</button>
+                                    <button disabled
+                                        class="slot-btn text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-slate-100">Sal
+                                        18:00</button>
+                                    <button onclick="bookSlot(this, 'Dr. Esra Yücel', 'Çarşamba 18:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Çar
+                                        18:00</button>
+                                    <button onclick="bookSlot(this, 'Dr. Esra Yücel', 'Cuma 18:00')"
+                                        class="slot-btn bg-indigo-50 text-indigo-700 text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-indigo-100">Cum
+                                        18:00</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 5. HOBİLER & KARİYER ===== -->
+                <div id="page-hobbies" class="page space-y-6">
+                    <div class="bg-gradient-to-r from-fuchsia-600 to-pink-600 rounded-2xl p-6 text-white shadow-md">
+                        <h3 class="font-bold text-xl mb-1">Hobilerden Profesyonelliğe 🎨🎻</h3>
+                        <p class="text-xs text-fuchsia-100">Severek yaptığın sanatsal veya teknik hobilerin, gelecekte
+                            hangi sürpriz meslek alanlarının kapısını açabileceğini keşfet.</p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Kategoriye Göre
+                            Filtrele</p>
+                        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                            <button onclick="filterHobbies('all')" id="hf-all"
+                                class="hobby-filter-btn bg-fuchsia-600 text-white px-3 py-1.5 rounded-xl">Tümü</button>
+                            <button onclick="filterHobbies('sanat')" id="hf-sanat"
+                                class="hobby-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-xl">🎨
+                                Sanat</button>
+                            <button onclick="filterHobbies('teknoloji')" id="hf-teknoloji"
+                                class="hobby-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-xl">💻
+                                Teknoloji</button>
+                            <button onclick="filterHobbies('bilim')" id="hf-bilim"
+                                class="hobby-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-xl">🔬
+                                Bilim</button>
+                            <button onclick="filterHobbies('spor')" id="hf-spor"
+                                class="hobby-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-xl">⚽
+                                Spor</button>
+                            <button onclick="filterHobbies('dil')" id="hf-dil"
+                                class="hobby-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-xl">🌍 Dil &
+                                Yazı</button>
+                            <button onclick="filterHobbies('doga')" id="hf-doga"
+                                class="hobby-filter-btn bg-slate-100 text-slate-600 px-3 py-1.5 rounded-xl">🌿
+                                Doğa</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4" id="hobby-cards-grid">
+                        <div class="hobby-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 transition-all hover:shadow-md"
+                            data-cat="sanat">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2"><span class="text-2xl">🎨</span><span
+                                        class="bg-fuchsia-50 text-fuchsia-700 text-xs font-bold px-2.5 py-1 rounded-lg">Görsel
+                                        Sanatlar & Çizim</span></div>
+                                <span
+                                    class="text-[10px] bg-fuchsia-600 text-white font-bold px-2 py-0.5 rounded-full">SANAT</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Geleneksel karakalem veya dijital tablet
+                                çizim hobisi; Oyun Tasarımı, UX/UI, Mimari Görselleştirme ve Medikal İllüstratörlük gibi
+                                alanlara evrilebilir.</p>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span
+                                        class="bg-fuchsia-50 text-fuchsia-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🎮
+                                        Oyun Concept Art</span>
+                                    <span
+                                        class="bg-fuchsia-50 text-fuchsia-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">📱
+                                        UX/UI Tasarımı</span>
+                                    <span
+                                        class="bg-fuchsia-50 text-fuchsia-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🫀
+                                        Medikal İllüstrasyon</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hobby-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 transition-all hover:shadow-md"
+                            data-cat="teknoloji">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2"><span class="text-2xl">💻</span><span
+                                        class="bg-violet-50 text-violet-700 text-xs font-bold px-2.5 py-1 rounded-lg">Kodlama
+                                        & Yazılım</span></div>
+                                <span
+                                    class="text-[10px] bg-violet-600 text-white font-bold px-2 py-0.5 rounded-full">TEKNOLOJİ</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Boş zamanlarında küçük oyunlar veya
+                                uygulamalar yazmak; Siber Güvenlik, Yapay Zeka, Fintech ve indie oyun geliştirme gibi
+                                alanlara zemin hazırlıyor.</p>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span
+                                        class="bg-violet-50 text-violet-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🔐
+                                        Siber Güvenlik</span>
+                                    <span
+                                        class="bg-violet-50 text-violet-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🤖
+                                        YZ Mühendisliği</span>
+                                    <span
+                                        class="bg-violet-50 text-violet-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🎮
+                                        Indie Oyun Stüdyosu</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hobby-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 transition-all hover:shadow-md"
+                            data-cat="bilim">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2"><span class="text-2xl">♟️</span><span
+                                        class="bg-slate-100 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-lg">Satranç
+                                        & Strateji Oyunları</span></div>
+                                <span
+                                    class="text-[10px] bg-slate-700 text-white font-bold px-2 py-0.5 rounded-full">BİLİM</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Derin analiz ve öngörü yeteneği; Oyun
+                                Teorisi, Kuantum Hesaplama ve Finans Riski Yönetimi gibi alanlarda doğrudan avantaj
+                                sağlıyor.</p>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span
+                                        class="bg-slate-100 text-slate-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">📊
+                                        Oyun Teorisi Analisti</span>
+                                    <span
+                                        class="bg-slate-100 text-slate-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">💹
+                                        Finans Risk Yönetimi</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hobby-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 transition-all hover:shadow-md"
+                            data-cat="doga">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2"><span class="text-2xl">🌿</span><span
+                                        class="bg-emerald-50 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-lg">Doğa
+                                        & Botanik Gözlemi</span></div>
+                                <span
+                                    class="text-[10px] bg-emerald-600 text-white font-bold px-2 py-0.5 rounded-full">DOĞA</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Bitkileri, böcekleri veya kuşları
+                                gözlemlemek; Ekoloji, Çevre Mühendisliği ve Karbon Yakalama Teknolojileri gibi alanlarda
+                                kariyer imkânı açıyor.</p>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span
+                                        class="bg-emerald-50 text-emerald-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🌱
+                                        Ekoloji Araştırmacısı</span>
+                                    <span
+                                        class="bg-emerald-50 text-emerald-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🌍
+                                        İklim Politikası</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hobby-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 transition-all hover:shadow-md"
+                            data-cat="spor">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2"><span class="text-2xl">⚽</span><span
+                                        class="bg-orange-50 text-orange-700 text-xs font-bold px-2.5 py-1 rounded-lg">Spor
+                                        & Fiziksel Aktivite</span></div>
+                                <span
+                                    class="text-[10px] bg-orange-600 text-white font-bold px-2 py-0.5 rounded-full">SPOR</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Spor Analisti, Fizyoterapi, Spor
+                                Psikolojisi, Spor Hukuku ve giderek büyüyen E-Spor Koçluğu gibi alanlarda uzman olma
+                                fırsatı sunuyor.</p>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span
+                                        class="bg-orange-50 text-orange-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">📊
+                                        Spor Analitiği</span>
+                                    <span
+                                        class="bg-orange-50 text-orange-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🎮
+                                        E-Spor Koçluğu</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hobby-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 transition-all hover:shadow-md"
+                            data-cat="dil">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <div class="flex items-center gap-2"><span class="text-2xl">✍️</span><span
+                                        class="bg-sky-50 text-sky-700 text-xs font-bold px-2.5 py-1 rounded-lg">Yabancı
+                                        Dil & Hikaye Yazımı</span></div>
+                                <span
+                                    class="text-[10px] bg-sky-600 text-white font-bold px-2 py-0.5 rounded-full">DİL</span>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed">Uluslararası Hukuk, Diplomatik İlişkiler,
+                                NLP Mühendisliği ve küresel pazarlama departmanlarına kapı açıyor.</p>
+                            <div class="pt-2 border-t border-slate-100">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span
+                                        class="bg-sky-50 text-sky-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🌐
+                                        Uluslararası Hukuk</span>
+                                    <span
+                                        class="bg-sky-50 text-sky-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">🧠
+                                        NLP Mühendisliği</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 6. KULÜPLER ===== -->
+                <div id="page-clubs" class="page space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h3 class="font-bold text-lg text-slate-900 mb-1">Kulüp Odalarında Canlı Fikir Alışverişi</h3>
+                        <p class="text-xs text-slate-500">Aşağıdan bir kulüp seçerek ortak ilgi alanına sahip
+                            akranlarınla anlık sohbet et.</p>
+                        <div class="flex gap-2 mt-4 overflow-x-auto pb-2 text-xs font-bold">
+                            <button onclick="selectClub('art')" id="club-tab-art"
+                                class="club-tab-btn bg-indigo-600 text-white px-4 py-2 rounded-xl whitespace-nowrap">🎨
+                                Sanat & Tasarım</button>
+                            <button onclick="selectClub('music')" id="club-tab-music"
+                                class="club-tab-btn bg-slate-100 text-slate-600 px-4 py-2 rounded-xl whitespace-nowrap">🎵
+                                Müzik & Teknoloji</button>
+                            <button onclick="selectClub('science')" id="club-tab-science"
+                                class="club-tab-btn bg-slate-100 text-slate-600 px-4 py-2 rounded-xl whitespace-nowrap">🔬
+                                Temel Bilimler</button>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[350px]">
+                        <div class="bg-slate-900 text-white p-3 flex items-center justify-between text-xs font-bold">
+                            <span id="active-club-title">🎨 Sanat & Tasarım Odası</span>
+                            <span class="text-emerald-400"><i class="fa-solid fa-circle text-[8px] mr-1"></i> 42 Akran
+                                Aktif</span>
+                        </div>
+                        <div id="club-chat-messages"
+                            class="p-4 flex-grow overflow-y-auto space-y-3 text-xs bg-slate-50">
+                            <div class="bg-white p-2.5 rounded-xl border max-w-[85%]">
+                                <span class="font-bold text-indigo-600 block text-[10px]">Melis Aydın:</span>
+                                Blender mı yoksa Maya mı öğrenmek oyun tasarımı için daha avantajlı arkadaşlar?
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border max-w-[85%]">
+                                <span class="font-bold text-teal-600 block text-[10px]">Canan Kaya:</span>
+                                Melis kesinlikle Blender ile başla. Hem açık kaynak kodlu hem de komünitesi çok büyük!
+                            </div>
+                        </div>
+                        <div class="p-3 bg-white border-t flex gap-2">
+                            <input type="text" id="club-chat-input" placeholder="Kulübe bir mesaj yaz..."
+                                class="w-full bg-slate-50 px-4 py-2 text-xs rounded-xl focus:outline-none border border-slate-200">
+                            <button onclick="sendClubMessage()"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 rounded-xl text-xs font-semibold">Gönder</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 7. PROFİL GÖRÜNTÜLEME ===== -->
+                <div id="page-profile" class="page space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="h-28 bg-gradient-to-r from-indigo-500 via-teal-500 to-amber-400"></div>
+                        <div class="px-6 pb-6 -mt-14">
+                            <div class="flex items-end justify-between flex-wrap gap-3">
+                                <img id="view-avatar"
+                                    class="w-24 h-24 rounded-2xl object-cover ring-4 ring-white shadow-md" src=""
+                                    alt="Avatar">
+                                <button onclick="switchPage('profile-edit')"
+                                    class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-xl flex items-center gap-2 transition-all shadow-sm">
+                                    <i class="fa-solid fa-user-pen"></i> Profili Düzenle
+                                </button>
+                            </div>
+                            <h2 class="mt-3 font-bold text-2xl text-slate-900" id="view-name">—</h2>
+                            <p class="text-sm text-slate-500 font-medium" id="view-grade-school">—</p>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed" id="view-bio"></p>
+                        </div>
+                    </div>
+
+                    <!-- İstatistikler -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center shadow-sm">
+                            <p class="font-bold text-2xl text-indigo-600">312</p>
+                            <p class="text-[11px] text-slate-500 font-medium mt-1">Ağdaki Akran</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center shadow-sm">
+                            <p class="font-bold text-2xl text-teal-600">2</p>
+                            <p class="text-[11px] text-slate-500 font-medium mt-1">Mentor Görüşmesi</p>
+                        </div>
+                        <div class="bg-white rounded-2xl border border-slate-200 p-4 text-center shadow-sm">
+                            <p class="font-bold text-2xl text-amber-500">10</p>
+                            <p class="text-[11px] text-slate-500 font-medium mt-1">Takip Edilen Sektör</p>
+                        </div>
+                    </div>
+
+                    <!-- İlgi Alanları -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h4 class="font-bold text-sm text-slate-900 mb-3">İlgi Alanları & Sektörler</h4>
+                        <div class="flex flex-wrap gap-2" id="view-interests"></div>
+                        <p id="view-interests-empty" class="text-xs text-slate-400 hidden">Henüz ilgi alanı eklenmemiş.
+                        </p>
+                    </div>
+
+                    <!-- Sosyal Bağlantılar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm" id="view-social-section">
+                        <h4 class="font-bold text-sm text-slate-900 mb-3">Sosyal & İletişim</h4>
+                        <div class="space-y-2" id="view-social-links"></div>
+                        <p id="view-social-empty" class="text-xs text-slate-400 hidden">Henüz sosyal bağlantı
+                            eklenmemiş.</p>
+                    </div>
+                </div>
+
+                <!-- ===== 8. PROFİL DÜZENLEME ===== -->
+                <div id="page-profile-edit" class="page space-y-6">
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="switchPage('profile')"
+                            class="w-9 h-9 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-slate-500 hover:text-indigo-600 hover:border-indigo-200 transition-all shadow-sm">
+                            <i class="fa-solid fa-arrow-left text-sm"></i>
+                        </button>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900">Profili Düzenle</h3>
+                            <p class="text-xs text-slate-400">Değişiklikler kaydedilince profilinde görünür</p>
+                        </div>
+                    </div>
+
+                    <!-- Avatar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                        <h4 class="font-bold text-sm text-slate-900 mb-4">Profil Fotoğrafı</h4>
+                        <div class="flex items-center gap-5">
+                            <img id="profile-edit-avatar"
+                                class="w-20 h-20 rounded-2xl object-cover ring-4 ring-indigo-100" src="" alt="Avatar">
+                            <div class="flex-1 space-y-2">
+                                <p class="text-xs text-slate-500">Avatar rengi seç</p>
+                                <div class="flex gap-2 flex-wrap" id="avatar-color-picker">
+                                    <button onclick="selectAvatarColor('6366f1')"
+                                        class="w-8 h-8 rounded-xl bg-indigo-500 transition-all"
+                                        data-color="6366f1"></button>
+                                    <button onclick="selectAvatarColor('0d9488')"
+                                        class="w-8 h-8 rounded-xl bg-teal-600 transition-all"
+                                        data-color="0d9488"></button>
+                                    <button onclick="selectAvatarColor('f43f5e')"
+                                        class="w-8 h-8 rounded-xl bg-rose-500 transition-all"
+                                        data-color="f43f5e"></button>
+                                    <button onclick="selectAvatarColor('f59e0b')"
+                                        class="w-8 h-8 rounded-xl bg-amber-500 transition-all"
+                                        data-color="f59e0b"></button>
+                                    <button onclick="selectAvatarColor('8b5cf6')"
+                                        class="w-8 h-8 rounded-xl bg-violet-500 transition-all"
+                                        data-color="8b5cf6"></button>
+                                    <button onclick="selectAvatarColor('10b981')"
+                                        class="w-8 h-8 rounded-xl bg-emerald-500 transition-all"
+                                        data-color="10b981"></button>
+                                    <button onclick="selectAvatarColor('ef4444')"
+                                        class="w-8 h-8 rounded-xl bg-red-500 transition-all"
+                                        data-color="ef4444"></button>
+                                    <button onclick="selectAvatarColor('3b82f6')"
+                                        class="w-8 h-8 rounded-xl bg-blue-500 transition-all"
+                                        data-color="3b82f6"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Temel Bilgiler -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h4 class="font-bold text-sm text-slate-900">Temel Bilgiler</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">Ad</label>
+                                <input type="text" id="edit-firstname"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">Soyad</label>
+                                <input type="text" id="edit-lastname"
+                                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">Okul</label>
+                            <input type="text" id="edit-school"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">Sınıf</label>
+                            <select id="edit-grade"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                                <option value="9">9. Sınıf</option>
+                                <option value="10">10. Sınıf</option>
+                                <option value="11">11. Sınıf</option>
+                                <option value="12">12. Sınıf</option>
+                                <option value="mezun">Mezun</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5">Kısa Bio</label>
+                            <textarea id="edit-bio" rows="3" placeholder="Kendini kısaca tanıt, hedeflerini yaz..."
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-all resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- İlgi Alanları -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h4 class="font-bold text-sm text-slate-900">İlgi Alanları & Sektörler</h4>
+                        <p class="text-xs text-slate-500">Tıklayarak ekle veya çıkar.</p>
+                        <div class="flex flex-wrap gap-2" id="interest-tags-container"></div>
+                        <div class="flex gap-2 pt-2 border-t border-slate-100">
+                            <input type="text" id="custom-interest-input" placeholder="Yeni ilgi alanı ekle..."
+                                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-indigo-500 transition-all">
+                            <button onclick="addCustomInterest()"
+                                class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs px-4 rounded-xl transition-all">Ekle</button>
+                        </div>
+                    </div>
+
+                    <!-- Sosyal -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                        <h4 class="font-bold text-sm text-slate-900">Sosyal & İletişim</h4>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5"><i
+                                    class="fa-brands fa-linkedin mr-1"></i>LinkedIn</label>
+                            <input type="text" id="edit-linkedin" placeholder="linkedin.com/in/kullanici-adi"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1.5"><i
+                                    class="fa-brands fa-github mr-1"></i>GitHub</label>
+                            <input type="text" id="edit-github" placeholder="github.com/kullanici-adi"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-indigo-500 transition-all">
+                        </div>
+                    </div>
+
+                    <button onclick="saveProfile()"
+                        class="w-full bg-gradient-to-r from-indigo-600 to-teal-600 text-white font-bold py-3.5 rounded-2xl shadow-md hover:opacity-90 transition-all flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-floppy-disk"></i> Değişiklikleri Kaydet
+                    </button>
+
+                    <div id="profile-save-success"
+                        class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center text-sm font-semibold text-emerald-700">
+                        <i class="fa-solid fa-check-circle mr-2"></i>Profil başarıyla güncellendi!
+                    </div>
+                </div>>
+
+            </section>
+
+            <!-- SAĞ PANEL -->
+            <aside class="lg:col-span-3 space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <h3 class="font-bold text-xs text-slate-900 mb-3 uppercase tracking-wider">Branş Toplulukları</h3>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span>🧬 Genetik Araştırmaları</span>
+                            <button onclick="this.innerText='Üye Olundu'"
+                                class="text-indigo-600 font-bold hover:text-indigo-800">Katıl</button>
+                        </div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span>💻 Kod Geliştiriciler</span>
+                            <button onclick="this.innerText='Üye Olundu'"
+                                class="text-indigo-600 font-bold hover:text-indigo-800">Katıl</button>
+                        </div>
+                        <div class="flex justify-between items-center py-1 border-b border-slate-100">
+                            <span>🩺 Tıp ve Sağlık Kulübü</span>
+                            <button onclick="this.innerText='Üye Olundu'"
+                                class="text-indigo-600 font-bold hover:text-indigo-800">Katıl</button>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span>☕ Mentor Takipçileri</span>
+                            <button onclick="this.innerText='Üye Olundu'"
+                                class="text-indigo-600 font-bold hover:text-indigo-800">Katıl</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+                    <h3
+                        class="font-bold text-xs text-slate-900 mb-3 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fa-solid fa-chart-simple text-indigo-400"></i> Mentor Arşivi
+                    </h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span
+                                    class="text-slate-500">Biyoteknoloji</span><span class="font-bold text-slate-700">48
+                                    buluşma</span></div>
+                            <div class="h-1.5 bg-slate-100 rounded-full">
+                                <div class="h-1.5 bg-emerald-500 rounded-full" style="width:80%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span
+                                    class="text-slate-500">Yazılım</span><span class="font-bold text-slate-700">61
+                                    buluşma</span></div>
+                            <div class="h-1.5 bg-slate-100 rounded-full">
+                                <div class="h-1.5 bg-violet-500 rounded-full" style="width:100%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-500">Tıp</span><span
+                                    class="font-bold text-slate-700">54 buluşma</span></div>
+                            <div class="h-1.5 bg-slate-100 rounded-full">
+                                <div class="h-1.5 bg-rose-500 rounded-full" style="width:88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span
+                                    class="text-slate-500">Nanobilim</span><span class="font-bold text-slate-700">29
+                                    buluşma</span></div>
+                            <div class="h-1.5 bg-slate-100 rounded-full">
+                                <div class="h-1.5 bg-sky-500 rounded-full" style="width:47%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- ====================== VİDEO MODALİ ====================== -->
+    <div id="video-modal" class="modal-overlay" onclick="closeVideoModal(event)">
+        <div class="bg-white rounded-2xl w-full max-w-lg mx-4 overflow-hidden shadow-2xl"
+            onclick="event.stopPropagation()">
+            <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-4 flex items-center justify-between">
+                <div>
+                    <p class="text-indigo-200 text-[10px] font-semibold uppercase tracking-wider">Seminer Kaydı</p>
+                    <h4 class="font-bold text-white text-sm" id="modal-video-title">—</h4>
+                </div>
+                <button onclick="closeVideoModal()" class="text-white/70 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="video-player-mock m-4">
+                <div class="relative z-10 text-center">
+                    <button onclick="togglePlay(this)"
+                        class="w-16 h-16 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center mx-auto mb-3 transition-all hover:scale-110"
+                        id="play-btn">
+                        <i class="fa-solid fa-play text-white text-2xl ml-1"></i>
+                    </button>
+                    <p class="text-white/80 text-xs" id="modal-video-speaker">—</p>
+                    <p class="text-white/50 text-[10px]" id="modal-video-duration">—</p>
+                </div>
+                <div class="absolute bottom-0 left-0 right-0 p-3">
+                    <div class="h-1 bg-white/20 rounded-full">
+                        <div id="video-progress" class="h-1 bg-indigo-400 rounded-full transition-all duration-300"
+                            style="width:0%"></div>
+                    </div>
+                    <div class="flex justify-between text-white/40 text-[9px] mt-1">
+                        <span id="video-current-time">0:00</span>
+                        <span id="video-total-time">—</span>
+                    </div>
+                </div>
+            </div>
+            <div class="px-4 pb-4">
+                <p class="text-xs text-slate-500 leading-relaxed bg-slate-50 rounded-xl p-3 border border-slate-100">
+                    Bu seminer kaydında mesleki gerçekler avantajlar ve dezavantajlarıyla aktarılmaktadır.
+                </p>
+                <button onclick="switchPage('mentors'); closeVideoModal();"
+                    class="w-full mt-3 bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-semibold text-xs py-2.5 rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-mug-hot"></i> Bu Mentorla Buluşma Ayarla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================== REZERVASYON MODALİ ====================== -->
+    <div id="booking-modal" class="modal-overlay" onclick="closeBookingModal(event)">
+        <div class="bg-white rounded-2xl w-full max-w-sm mx-4 overflow-hidden shadow-2xl"
+            onclick="event.stopPropagation()">
+            <div class="bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-4">
+                <p class="text-teal-200 text-[10px] font-semibold uppercase tracking-wider">Kahve Buluşması</p>
+                <h4 class="font-bold text-white text-base">Rezervasyon Onayı</h4>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-2 text-sm">
+                    <div class="flex justify-between"><span class="text-slate-500">Mentor</span><span
+                            class="font-bold text-slate-800" id="booking-mentor-name">—</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Saat</span><span
+                            class="font-bold text-indigo-600" id="booking-slot-time">—</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Süre</span><span
+                            class="font-bold text-slate-800">30 Dakika</span></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Format</span><span
+                            class="font-bold text-slate-800">Video Görüşme ☕</span></div>
+                </div>
+                <textarea id="booking-note" rows="3" placeholder="Mentora iletmek istediğin ön not (isteğe bağlı)..."
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none resize-none"></textarea>
+                <button onclick="confirmBooking()"
+                    class="w-full bg-gradient-to-r from-indigo-600 to-teal-600 text-white font-bold text-sm py-3 rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-calendar-check"></i> Buluşmayı Onayla
+                </button>
+                <button onclick="closeBookingModal()"
+                    class="w-full text-slate-400 text-xs font-semibold py-1">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================== DESTEK CHAT ====================== -->
+    <div class="fixed bottom-20 lg:bottom-6 right-6 z-50 flex flex-col items-end">
+        <div id="support-chat"
+            class="hidden w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden mb-3">
+            <div class="bg-indigo-600 p-4 text-white flex items-center justify-between">
+                <h4 class="font-bold text-xs"><i class="fa-solid fa-compass mr-1"></i> PUSULA Destek</h4>
+                <button onclick="toggleSupportChat()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="chat-messages" class="p-4 h-40 overflow-y-auto space-y-3 text-xs bg-slate-50">
+                <div class="bg-indigo-50 text-slate-700 p-2 rounded-xl rounded-tl-none">
+                    Selam! Seminer videoları, mentor buluşmaları veya platform kullanımı hakkında sormak istediğin bir
+                    şey var mı? 🧭✨
+                </div>
+            </div>
+            <div class="p-2 bg-white border-t flex gap-2">
+                <input type="text" id="chat-input" placeholder="Mesajınızı yazın..."
+                    class="w-full bg-slate-50 px-3 py-1.5 text-xs rounded-xl focus:outline-none">
+                <button onclick="sendSupportMessage()" class="bg-indigo-600 text-white px-3 rounded-xl"><i
+                        class="fa-solid fa-paper-plane text-xs"></i></button>
+            </div>
+        </div>
+        <button onclick="toggleSupportChat()"
+            class="w-12 h-12 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full flex items-center justify-center shadow-lg">
+            <i class="fa-solid fa-compass text-xl"></i>
+        </button>
+    </div>
+
+    <!-- ====================== SCRIPT ====================== -->
+    <script>
+        // ========== AUTH SİSTEMİ ==========
+        const DEFAULT_USERS = {
+            'zeynep@pusula.app': {
+                password: 'demo123',
+                name: 'Zeynep Aslan',
+                grade: '10',
+                school: 'İstanbul Fen Lisesi',
+                avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=100'
+            },
+            'arda@pusula.app': {
+                password: 'demo123',
+                name: 'Arda Yılmaz',
+                grade: '11',
+                school: 'İzmir Fen Lisesi',
+                avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100'
+            }
+        };
+
+        function loadUserDB() {
+            try {
+                const saved = localStorage.getItem('pusula_users');
+                return saved ? { ...DEFAULT_USERS, ...JSON.parse(saved) } : { ...DEFAULT_USERS };
+            } catch (e) { return { ...DEFAULT_USERS }; }
+        }
+
+        function saveUserDB() {
+            try {
+                // Sadece default olmayan (gerçek kayıtlı) kullanıcıları kaydet
+                const toSave = {};
+                for (const [email, data] of Object.entries(userDB)) {
+                    if (!DEFAULT_USERS[email]) toSave[email] = data;
+                }
+                localStorage.setItem('pusula_users', JSON.stringify(toSave));
+            } catch (e) { }
+        }
+
+        let userDB = loadUserDB();
+        let currentUser = null;
+
+        function switchAuthTab(tab) {
+            document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+            document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+            document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+            document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+            clearAuthError();
+        }
+
+        function showAuthError(msg) {
+            const el = document.getElementById('auth-error-msg');
+            el.textContent = msg;
+            el.classList.add('show');
+        }
+        function clearAuthError() {
+            document.getElementById('auth-error-msg').classList.remove('show');
+        }
+
+        function togglePass(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            const isText = inp.type === 'text';
+            inp.type = isText ? 'password' : 'text';
+            btn.innerHTML = isText ? '<i class="fa-solid fa-eye"></i>' : '<i class="fa-solid fa-eye-slash"></i>';
+        }
+
+        function showForgotPassword() {
+            showAuthError('💡 Bu demo platformunda parola sıfırlama aktif değil. zeynep@pusula.app / demo123 ile giriş yapabilirsin.');
+        }
+
+        function handleLogin() {
+            clearAuthError();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-password').value;
+
+            if (!email || !pass) { showAuthError('E-posta ve parola alanları boş bırakılamaz.'); return; }
+
+            const user = userDB[email];
+            if (!user || user.password !== pass) {
+                showAuthError('E-posta veya parola hatalı.');
+                document.getElementById('login-email').classList.add('error');
+                document.getElementById('login-password').classList.add('error');
+                setTimeout(() => {
+                    document.getElementById('login-email').classList.remove('error');
+                    document.getElementById('login-password').classList.remove('error');
+                }, 2000);
+                return;
+            }
+
+            currentUser = { email, ...user };
+            enterPlatform();
+        }
+
+        function handleRegister() {
+            clearAuthError();
+            const firstName = document.getElementById('reg-firstname').value.trim();
+            const lastName = document.getElementById('reg-lastname').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const school = document.getElementById('reg-school').value.trim();
+            const grade = document.getElementById('reg-grade').value;
+            const pass = document.getElementById('reg-password').value;
+            const pass2 = document.getElementById('reg-password2').value;
+            const terms = document.getElementById('reg-terms').checked;
+
+            if (!firstName || !lastName) { showAuthError('Ad ve soyad alanları zorunludur.'); return; }
+            if (!email || !email.includes('@')) { showAuthError('Geçerli bir e-posta adresi gir.'); return; }
+            if (!school) { showAuthError('Okul adı zorunludur.'); return; }
+            if (!grade) { showAuthError('Sınıf seçimi zorunludur.'); return; }
+            if (pass.length < 6) { showAuthError('Parola en az 6 karakter olmalıdır.'); return; }
+            if (pass !== pass2) { showAuthError('Parolalar eşleşmiyor.'); return; }
+            if (!terms) { showAuthError('Devam etmek için kullanım koşullarını kabul etmelisin.'); return; }
+            if (userDB[email]) { showAuthError('Bu e-posta ile zaten bir hesap var.'); return; }
+
+            userDB[email] = {
+                password: pass,
+                name: `${firstName} ${lastName}`,
+                grade, school,
+                avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(firstName + '+' + lastName)}&background=6366f1&color=fff&size=100`
+            };
+
+            saveUserDB();
+
+            currentUser = { email, ...userDB[email] };
+            enterPlatform();
+        }
+
+        function enterPlatform() {
+            updateProfileUI();
+            const screen = document.getElementById('auth-screen');
+            screen.classList.add('exiting');
+            setTimeout(() => { screen.style.display = 'none'; }, 350);
+        }
+
+        function updateProfileUI() {
+            if (!currentUser) return;
+            const gradeLabels = { '9': '9. Sınıf', '10': '10. Sınıf', '11': '11. Sınıf', '12': '12. Sınıf', 'mezun': 'Mezun' };
+            const gradeText = gradeLabels[currentUser.grade] || (currentUser.grade + '. Sınıf');
+
+            document.getElementById('profile-name-display').textContent = currentUser.name;
+            document.getElementById('nav-avatar').src = currentUser.avatar;
+            document.getElementById('menu-display-name').textContent = currentUser.name;
+            document.getElementById('menu-display-email').textContent = currentUser.email;
+            document.getElementById('sidebar-name').textContent = currentUser.name;
+            document.getElementById('sidebar-grade').textContent = gradeText + ' Öğrencisi';
+            document.getElementById('sidebar-avatar').src = currentUser.avatar;
+            document.getElementById('post-avatar').src = currentUser.avatar;
+        }
+
+        function toggleUserMenu() {
+            document.getElementById('user-menu').classList.toggle('hidden');
+        }
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById('user-menu');
+            if (!menu.contains(e.target) && !e.target.closest('[onclick="toggleUserMenu()"]')) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function handleLogout() {
+            currentUser = null;
+            document.getElementById('user-menu').classList.add('hidden');
+            const screen = document.getElementById('auth-screen');
+            screen.classList.remove('exiting');
+            screen.style.display = 'flex';
+            screen.style.animation = 'none';
+            requestAnimationFrame(() => { screen.style.animation = ''; });
+            document.getElementById('login-email').value = '';
+            document.getElementById('login-password').value = '';
+            clearAuthError();
+            switchAuthTab('login');
+        }
+
+        // ========== PLATFORM FONKSİYONLARI ==========
+        let currentClub = "art";
+        let videoInterval = null;
+        let videoSeconds = 0;
+        let isPlaying = false;
+        let currentBookingMentor = '';
+        let currentBookingSlot = '';
+        let currentBookingBtn = null;
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-50', 'text-indigo-600');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('nav-' + pageId);
+            if (activeBtn) activeBtn.classList.add('bg-indigo-50', 'text-indigo-600');
+        }
+
+        function createPost() {
+            const input = document.getElementById('post-input');
+            if (input.value.trim() === "") return;
+            const container = document.getElementById('feed-container');
+            const post = document.createElement('div');
+            post.className = "feed-item bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4";
+            const userName = currentUser ? currentUser.name : 'Sen';
+            const userAvatar = currentUser ? currentUser.avatar : 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=100';
+            post.innerHTML = `
+                <div class="flex gap-3">
+                    <img class="w-10 h-10 rounded-xl object-cover" src="${userAvatar}">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">${userName} <span class="text-[10px] text-indigo-600 bg-indigo-50 font-bold px-1.5 rounded ml-1">Sen</span></h4>
+                        <p class="text-[11px] text-slate-400">Az önce</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-700">${input.value}</p>
+                <div class="pt-2 border-t text-xs text-slate-400 font-semibold">Fikir Verici (0)</div>
+            `;
+            container.insertBefore(post, container.firstChild);
+            input.value = "";
+        }
+
+        function sendQuestionToSeminar() {
+            const sem = document.getElementById('seminar-select').value;
+            const type = document.getElementById('seminar-type').value;
+            const text = document.getElementById('seminar-text').value;
+            if (text.trim() === "") return;
+            document.getElementById('live-chat-box').classList.remove('hidden');
+            const container = document.getElementById('seminar-my-questions');
+            const item = document.createElement('div');
+            item.className = "bg-slate-50 border p-2 rounded-xl mt-2";
+            item.innerHTML = `<span class="font-bold text-[10px] text-indigo-600 block">[${sem} - ${type}]</span><p class="text-slate-700">${text}</p><span class="text-[10px] text-amber-500"><i class="fa-solid fa-check-circle"></i> Sonraki seminer için kuyruğa alındı</span>`;
+            container.insertBefore(item, container.firstChild);
+            document.getElementById('seminar-text').value = "";
+        }
+
+        function openVideoModal(title, speaker, duration) {
+            document.getElementById('modal-video-title').innerText = title;
+            document.getElementById('modal-video-speaker').innerText = speaker;
+            document.getElementById('modal-video-duration').innerText = duration;
+            document.getElementById('video-total-time').innerText = duration;
+            document.getElementById('video-modal').classList.add('open');
+            videoSeconds = 0;
+            isPlaying = false;
+            document.getElementById('video-progress').style.width = '0%';
+            document.getElementById('video-current-time').innerText = '0:00';
+            document.getElementById('play-btn').innerHTML = '<i class="fa-solid fa-play text-white text-2xl ml-1"></i>';
+        }
+
+        function closeVideoModal(event) {
+            if (event && event.target !== document.getElementById('video-modal')) return;
+            document.getElementById('video-modal').classList.remove('open');
+            clearInterval(videoInterval);
+            isPlaying = false;
+        }
+
+        function togglePlay(btn) {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                btn.innerHTML = '<i class="fa-solid fa-pause text-white text-2xl"></i>';
+                const durationText = document.getElementById('modal-video-duration').innerText;
+                const match = durationText.match(/(\d+)/);
+                const totalSecs = match ? parseInt(match[1]) * 60 : 2520;
+                videoInterval = setInterval(() => {
+                    videoSeconds++;
+                    const pct = Math.min((videoSeconds / totalSecs) * 100, 100);
+                    document.getElementById('video-progress').style.width = pct + '%';
+                    const m = Math.floor(videoSeconds / 60);
+                    const s = videoSeconds % 60;
+                    document.getElementById('video-current-time').innerText = `${m}:${s.toString().padStart(2, '0')}`;
+                    if (videoSeconds >= totalSecs) { clearInterval(videoInterval); isPlaying = false; btn.innerHTML = '<i class="fa-solid fa-play text-white text-2xl ml-1"></i>'; }
+                }, 1000);
+            } else {
+                clearInterval(videoInterval);
+                btn.innerHTML = '<i class="fa-solid fa-play text-white text-2xl ml-1"></i>';
+            }
+        }
+
+        function bookSlot(btn, mentorName, slotTime) {
+            currentBookingMentor = mentorName;
+            currentBookingSlot = slotTime;
+            currentBookingBtn = btn;
+            document.getElementById('booking-mentor-name').innerText = mentorName;
+            document.getElementById('booking-slot-time').innerText = slotTime;
+            document.getElementById('booking-note').value = '';
+            document.getElementById('booking-modal').classList.add('open');
+        }
+
+        function closeBookingModal(event) {
+            if (event && event.target !== document.getElementById('booking-modal')) return;
+            document.getElementById('booking-modal').classList.remove('open');
+        }
+
+        function confirmBooking() {
+            document.getElementById('booking-modal').classList.remove('open');
+            if (currentBookingBtn) {
+                currentBookingBtn.disabled = true;
+                currentBookingBtn.className = "slot-btn text-[11px] font-semibold py-1.5 px-2 rounded-lg border border-teal-200 bg-teal-50 text-teal-700";
+                currentBookingBtn.innerHTML = '✓ Ayarlandı';
+            }
+            setTimeout(() => {
+                showToast(`☕ ${currentBookingMentor} ile ${currentBookingSlot} buluşması takvime eklendi!`);
+            }, 300);
+        }
+
+        function showToast(message) {
+            const existing = document.getElementById('toast-notif');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'toast-notif';
+            toast.className = 'fixed top-20 left-1/2 -translate-x-1/2 z-[9999] bg-slate-900 text-white text-xs font-semibold px-5 py-3 rounded-2xl shadow-2xl';
+            toast.style.animation = 'fadeSlideIn 0.3s ease forwards';
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        function filterNetwork() {
+            const val = document.getElementById('search-input').value.toLowerCase();
+            document.querySelectorAll('.student-card').forEach(card => {
+                card.style.display = card.getAttribute('data-tags').includes(val) ? 'flex' : 'none';
+            });
+        }
+
+        function connectStudent(btn) {
+            btn.className = "w-full mt-4 bg-emerald-500 text-white font-semibold text-xs py-2 rounded-xl";
+            btn.innerHTML = `<i class="fa-solid fa-check"></i> İstek Gönderildi`;
+        }
+
+        function selectClub(clubId) {
+            currentClub = clubId;
+            document.querySelectorAll('.club-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const titles = { 'art': '🎨 Sanat & Tasarım Odası', 'music': '🎵 Müzik & Teknoloji Odası', 'science': '🔬 Temel Bilimler Odası' };
+            document.getElementById('club-tab-' + clubId).classList.remove('bg-slate-100', 'text-slate-600');
+            document.getElementById('club-tab-' + clubId).classList.add('bg-indigo-600', 'text-white');
+            document.getElementById('active-club-title').innerText = titles[clubId];
+            const chatBox = document.getElementById('club-chat-messages');
+            if (clubId === 'art') {
+                chatBox.innerHTML = `<div class="bg-white p-2.5 rounded-xl border max-w-[85%]"><span class="font-bold text-indigo-600 block text-[10px]">Melis Aydın:</span>Blender mı yoksa Maya mı öğrenmek oyun tasarımı için daha avantajlı?</div><div class="bg-white p-2.5 rounded-xl border max-w-[85%]"><span class="font-bold text-teal-600 block text-[10px]">Canan Kaya:</span>Blender kesinlikle! Topluluğu çok büyük ve ücretsiz.</div>`;
+            } else if (clubId === 'music') {
+                chatBox.innerHTML = `<div class="bg-white p-2.5 rounded-xl border max-w-[85%]"><span class="font-bold text-purple-600 block text-[10px]">Kaan Öztürk:</span>FL Studio ile Logic Pro arasında kalan var mı?</div><div class="bg-white p-2.5 rounded-xl border max-w-[85%]"><span class="font-bold text-violet-600 block text-[10px]">Mert Savaş:</span>Logic sadece Mac'te var. Windows'taysan Ableton harika!</div>`;
+            } else if (clubId === 'science') {
+                chatBox.innerHTML = `<div class="bg-white p-2.5 rounded-xl border max-w-[85%]"><span class="font-bold text-amber-600 block text-[10px]">Ece Tan:</span>Astrofizik verilerini işlemek için Python öğrenmeye başladım!</div><div class="bg-white p-2.5 rounded-xl border max-w-[85%]"><span class="font-bold text-sky-600 block text-[10px]">Arda Yılmaz:</span>NumPy ve Pandas çok işine yarayacak.</div>`;
+            }
+        }
+
+        function sendClubMessage() {
+            const input = document.getElementById('club-chat-input');
+            if (input.value.trim() === "") return;
+            const chatBox = document.getElementById('club-chat-messages');
+            const msg = document.createElement('div');
+            msg.className = "bg-indigo-600 text-white p-2.5 rounded-xl ml-auto max-w-[85%] text-right";
+            const userName = currentUser ? currentUser.name : 'Sen';
+            msg.innerHTML = `<span class="font-bold block text-[10px] text-indigo-200">${userName}:</span>${input.value}`;
+            chatBox.appendChild(msg);
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function toggleSupportChat() { document.getElementById('support-chat').classList.toggle('hidden'); }
+        function toggleNotifications() { showToast("Şu an yeni bir bildirim bulunmuyor."); }
+        function toggleLike(btn, count) { btn.innerHTML = `<i class="fa-solid fa-thumbs-up"></i> Fikir Verici (${count + 1})`; }
+
+        function sendSupportMessage() {
+            const inp = document.getElementById('chat-input');
+            if (inp.value.trim() === "") return;
+            const box = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = "bg-indigo-600 text-white p-2 rounded-xl ml-auto max-w-[85%] text-right text-xs";
+            div.innerText = inp.value;
+            box.appendChild(div);
+            inp.value = "";
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function filterHobbies(cat) {
+            document.querySelectorAll('.hobby-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-fuchsia-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            document.getElementById('hf-' + cat).classList.remove('bg-slate-100', 'text-slate-600');
+            document.getElementById('hf-' + cat).classList.add('bg-fuchsia-600', 'text-white');
+            document.querySelectorAll('.hobby-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'block' : 'none';
+            });
+        }
+
+        window.closeVideoModal = function (event) {
+            if (event && event.target !== document.getElementById('video-modal')) return;
+            document.getElementById('video-modal').classList.remove('open');
+            clearInterval(videoInterval);
+            isPlaying = false;
+        };
+        window.closeBookingModal = function (event) {
+            if (event && event.target !== document.getElementById('booking-modal')) return;
+            document.getElementById('booking-modal').classList.remove('open');
+        };
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                const authScreen = document.getElementById('auth-screen');
+                if (authScreen.style.display !== 'none' && !authScreen.classList.contains('exiting')) {
+                    const loginVisible = !document.getElementById('login-form').classList.contains('hidden');
+                    if (loginVisible) handleLogin();
+                    else handleRegister();
+                }
+            }
+        });
+
+        // ========== PROFİL DÜZENLEME ==========
+        const ALL_INTERESTS = [
+            { label: '#Biyoteknoloji', color: 'emerald' },
+            { label: '#Nanobilim', color: 'sky' },
+            { label: '#Astrofizik', color: 'cyan' },
+            { label: '#Matematik', color: 'amber' },
+            { label: '#YazılımMühendisliği', color: 'violet' },
+            { label: '#TıpDünyası', color: 'rose' },
+            { label: '#GörselSanatlar', color: 'fuchsia' },
+            { label: '#MüzikProdüksiyonu', color: 'purple' },
+            { label: '#Gastronomi', color: 'orange' },
+            { label: '#YapayZeka', color: 'blue' },
+            { label: '#SiberGüvenlik', color: 'slate' },
+            { label: '#OyunTasarımı', color: 'pink' },
+        ];
+
+        const colorMap = {
+            emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            sky: 'bg-sky-50 text-sky-700 border-sky-200',
+            cyan: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+            amber: 'bg-amber-50 text-amber-700 border-amber-200',
+            violet: 'bg-violet-50 text-violet-700 border-violet-200',
+            rose: 'bg-rose-50 text-rose-700 border-rose-200',
+            fuchsia: 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200',
+            purple: 'bg-purple-50 text-purple-700 border-purple-200',
+            orange: 'bg-orange-50 text-orange-700 border-orange-200',
+            blue: 'bg-blue-50 text-blue-700 border-blue-200',
+            slate: 'bg-slate-100 text-slate-700 border-slate-200',
+            pink: 'bg-pink-50 text-pink-700 border-pink-200',
+            indigo: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        };
+
+        let selectedInterests = new Set(['#Biyoteknoloji', '#Nanobilim', '#Astrofizik', '#Matematik', '#YazılımMühendisliği', '#TıpDünyası', '#GörselSanatlar', '#MüzikProdüksiyonu', '#Gastronomi']);
+        let currentAvatarColor = '6366f1';
+        let interestList = [...ALL_INTERESTS];
+
+        function loadProfilePage() {
+            if (!currentUser) return;
+
+            // Kayıtlı profil verisini yükle
+            const saved = JSON.parse(localStorage.getItem('pusula_profile_' + currentUser.email) || '{}');
+
+            const nameParts = currentUser.name.split(' ');
+            document.getElementById('edit-firstname').value = saved.firstname || nameParts[0] || '';
+            document.getElementById('edit-lastname').value = saved.lastname || nameParts.slice(1).join(' ') || '';
+            document.getElementById('edit-school').value = saved.school || currentUser.school || '';
+            document.getElementById('edit-grade').value = saved.grade || currentUser.grade || '10';
+            document.getElementById('edit-bio').value = saved.bio || '';
+            document.getElementById('edit-linkedin').value = saved.linkedin || '';
+            document.getElementById('edit-github').value = saved.github || '';
+
+            if (saved.interests) selectedInterests = new Set(saved.interests);
+            if (saved.avatarColor) {
+                currentAvatarColor = saved.avatarColor;
+            }
+            if (saved.customInterests) {
+                saved.customInterests.forEach(ci => {
+                    if (!interestList.find(i => i.label === ci)) {
+                        interestList.push({ label: ci, color: 'indigo' });
+                    }
+                });
+            }
+
+            updateAvatarPreview();
+            renderInterestTags();
+            highlightAvatarColor(currentAvatarColor);
+            document.getElementById('profile-save-success').classList.add('hidden');
+        }
+
+        function updateAvatarPreview() {
+            const firstname = document.getElementById('edit-firstname').value || (currentUser ? currentUser.name.split(' ')[0] : 'U');
+            const lastname = document.getElementById('edit-lastname').value || '';
+            const initials = (firstname[0] || '') + (lastname[0] || '');
+            const url = `https://ui-avatars.com/api/?name=${encodeURIComponent(initials)}&background=${currentAvatarColor}&color=fff&size=200&bold=true`;
+            document.getElementById('profile-edit-avatar').src = url;
+        }
+
+        function selectAvatarColor(color) {
+            currentAvatarColor = color;
+            highlightAvatarColor(color);
+            updateAvatarPreview();
+        }
+
+        function highlightAvatarColor(color) {
+            document.querySelectorAll('#avatar-color-picker button').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-offset-1', 'scale-110');
+                if (btn.getAttribute('data-color') === color) {
+                    btn.classList.add('ring-2', 'ring-offset-1', 'scale-110');
+                    btn.style.ringColor = '#' + color;
+                }
+            });
+        }
+
+        function renderInterestTags() {
+            const container = document.getElementById('interest-tags-container');
+            container.innerHTML = '';
+            interestList.forEach(interest => {
+                const isSelected = selectedInterests.has(interest.label);
+                const cls = colorMap[interest.color] || colorMap.indigo;
+                const btn = document.createElement('button');
+                btn.className = `text-xs font-semibold px-3 py-1.5 rounded-full border transition-all ${isSelected ? cls + ' opacity-100' : 'bg-slate-50 text-slate-400 border-slate-200 opacity-60'}`;
+                btn.innerHTML = `${isSelected ? '✓ ' : '+ '}${interest.label}`;
+                btn.onclick = () => {
+                    if (selectedInterests.has(interest.label)) selectedInterests.delete(interest.label);
+                    else selectedInterests.add(interest.label);
+                    renderInterestTags();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function addCustomInterest() {
+            const input = document.getElementById('custom-interest-input');
+            let val = input.value.trim();
+            if (!val) return;
+            if (!val.startsWith('#')) val = '#' + val;
+            if (!interestList.find(i => i.label === val)) {
+                interestList.push({ label: val, color: 'indigo' });
+            }
+            selectedInterests.add(val);
+            input.value = '';
+            renderInterestTags();
+        }
+
+        function saveProfile() {
+            if (!currentUser) return;
+
+            const firstname = document.getElementById('edit-firstname').value.trim();
+            const lastname = document.getElementById('edit-lastname').value.trim();
+            const school = document.getElementById('edit-school').value.trim();
+            const grade = document.getElementById('edit-grade').value;
+            const bio = document.getElementById('edit-bio').value.trim();
+            const linkedin = document.getElementById('edit-linkedin').value.trim();
+            const github = document.getElementById('edit-github').value.trim();
+            const customInterests = interestList.filter(i => !ALL_INTERESTS.find(a => a.label === i.label)).map(i => i.label);
+
+            const newName = `${firstname} ${lastname}`.trim();
+            const newAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(firstname + '+' + lastname)}&background=${currentAvatarColor}&color=fff&size=200&bold=true`;
+
+            // localStorage'a kaydet
+            const profileData = {
+                firstname, lastname, school, grade, bio, linkedin, github,
+                avatarColor: currentAvatarColor,
+                interests: [...selectedInterests],
+                customInterests
+            };
+            localStorage.setItem('pusula_profile_' + currentUser.email, JSON.stringify(profileData));
+
+            // currentUser'ı güncelle
+            currentUser.name = newName;
+            currentUser.grade = grade;
+            currentUser.school = school;
+            currentUser.avatar = newAvatar;
+
+            // userDB'yi güncelle
+            if (userDB[currentUser.email]) {
+                userDB[currentUser.email].name = newName;
+                userDB[currentUser.email].grade = grade;
+                userDB[currentUser.email].school = school;
+                userDB[currentUser.email].avatar = newAvatar;
+                saveUserDB();
+            }
+
+            // Tüm UI'ı güncelle
+            updateProfileUI();
+
+            // Sidebar bio güncelle
+            const gradeLabels = { '9': '9. Sınıf', '10': '10. Sınıf', '11': '11. Sınıf', '12': '12. Sınıf', 'mezun': 'Mezun' };
+            document.getElementById('sidebar-grade').textContent = (gradeLabels[grade] || grade) + ' Öğrencisi';
+
+            // Başarı mesajı
+            const successEl = document.getElementById('profile-save-success');
+            successEl.classList.remove('hidden');
+            setTimeout(() => successEl.classList.add('hidden'), 3000);
+
+            showToast('✅ Profil güncellendi!');
+            setTimeout(() => switchPage('profile'), 1500);
+        }
+
+        // switchPage'i override ederek profil sayfasına gelinince loadProfilePage çağır
+        const _origSwitchPage = switchPage;
+        window.switchPage = function (pageId) {
+            _origSwitchPage(pageId);
+            if (pageId === 'profile') loadProfileViewPage();
+            if (pageId === 'profile-edit') loadProfilePage();
+        };
+
+        // Avatar önizlemesi için input dinleyicileri
+        document.addEventListener('DOMContentLoaded', () => {
+            ['edit-firstname', 'edit-lastname'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', updateAvatarPreview);
+            });
+        });
+
+        function loadProfileViewPage() {
+            if (!currentUser) return;
+            const saved = JSON.parse(localStorage.getItem('pusula_profile_' + currentUser.email) || '{}');
+
+            document.getElementById('view-avatar').src = currentUser.avatar;
+            document.getElementById('view-name').textContent = currentUser.name;
+
+            const gradeLabels = { '9': '9. Sınıf', '10': '10. Sınıf', '11': '11. Sınıf', '12': '12. Sınıf', 'mezun': 'Mezun' };
+            const gradeText = gradeLabels[currentUser.grade] || currentUser.grade;
+            document.getElementById('view-grade-school').textContent = `${gradeText} • ${currentUser.school || ''}`;
+
+            const bioEl = document.getElementById('view-bio');
+            bioEl.textContent = saved.bio || '';
+            bioEl.classList.toggle('hidden', !saved.bio);
+
+            // İlgi alanları
+            const interestsEl = document.getElementById('view-interests');
+            const emptyEl = document.getElementById('view-interests-empty');
+            const interests = saved.interests || [...selectedInterests];
+            interestsEl.innerHTML = '';
+            if (interests.length === 0) {
+                emptyEl.classList.remove('hidden');
+            } else {
+                emptyEl.classList.add('hidden');
+                interests.forEach(tag => {
+                    const span = document.createElement('span');
+                    span.className = 'text-xs font-semibold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100';
+                    span.textContent = tag;
+                    interestsEl.appendChild(span);
+                });
+            }
+
+            // Sosyal bağlantılar
+            const socialEl = document.getElementById('view-social-links');
+            const socialEmptyEl = document.getElementById('view-social-empty');
+            socialEl.innerHTML = '';
+            const links = [];
+            if (saved.linkedin) links.push({ icon: 'fa-brands fa-linkedin', label: 'LinkedIn', val: saved.linkedin, color: 'text-blue-600' });
+            if (saved.github) links.push({ icon: 'fa-brands fa-github', label: 'GitHub', val: saved.github, color: 'text-slate-800' });
+
+            if (links.length === 0) {
+                socialEmptyEl.classList.remove('hidden');
+            } else {
+                socialEmptyEl.classList.add('hidden');
+                links.forEach(link => {
+                    const div = document.createElement('div');
+                    div.className = 'flex items-center gap-3 text-sm py-1';
+                    div.innerHTML = `<i class="${link.icon} ${link.color} text-base w-5 text-center"></i><span class="text-slate-600">${link.val}</span>`;
+                    socialEl.appendChild(div);
+                });
+            }
+        }
+
+        // ========== MEGAMENÜ ==========
+        function toggleMega(id) {
+            const menu = document.getElementById('mega-' + id);
+            const btn = document.getElementById('mega-btn-' + id);
+            const isOpen = menu.classList.contains('open');
+            closeMega();
+            if (!isOpen) {
+                menu.classList.add('open');
+                btn.classList.add('open');
+            }
+        }
+
+        function closeMega() {
+            document.querySelectorAll('.mega-menu').forEach(m => m.classList.remove('open'));
+            document.querySelectorAll('.nav-mega-btn').forEach(b => b.classList.remove('open'));
+        }
+
+        // Dışarı tıklayınca kapat
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('[id^="mega-wrapper"]') && !e.target.closest('[id^="mega-btn"]')) {
+                closeMega();
+            }
+        });
+
+        const KUFUR_LISTESI = ["a.q", "a.q.", "abaza", "abazan", "ahmak", "allahsız", "am biti", "amarım", "ambiti", "amcik", "amck", "amckl", "amcklama", "amcklaryla", "amckta", "amcktan", "amcuk", "amcık", "amcık hoşafı", "amcıklama", "amcıklandı", "amcığı", "amcığın", "amcığını", "amcığınızı", "amin oglu", "amina", "amina g", "amina k", "amina koyarim", "amina koyayim", "amina koyayım", "aminako", "aminakoyarim", "aminakoyim", "aminda", "amindan", "amindayken", "amini", "aminoglu", "amiyum", "amk", "amk çocuğu", "amkafa", "amlı", "amm", "ammak", "ammna", "amona", "amq", "amsiz", "amsz", "amsız", "amteri", "amugaa", "amuna", "amuğa", "amık", "amın feryadı", "amın oglu", "amın oğlu", "amına", "amına koy", "amına koyarım", "amına koyayım", "amına koyyim", "amına s", "amına sikem", "amına sokam", "amınako", "amınakoyim", "amınoğlu", "amını", "amını s", "amısına", "amısını", "anal", "anani", "anani sikerim", "anani sikeyim", "ananin", "ananisikerim", "ananisikeyim", "ananı", "ananı sikerim", "ananı sikeyim", "ananın", "ananın am", "ananın amı", "ananın dölü", "ananınki", "ananısikerim", "ananısikeyim", "ananızın", "ananızın am", "anası orospu", "anasını", "anasının am", "angut", "anneni", "annenin", "annesiz", "aptal", "aq", "aq.", "ass", "atkafası", "atmık", "attırdığım", "avrat", "azdır", "azdırıcı", "babaannesi kaşar", "babanı", "babanın", "babası pezevenk", "bacağına sıçayım", "bacına", "bacını", "bacının", "bastard", "basur", "beyinsiz", "bitch", "bok", "boka", "bokbok", "bokhu", "boklar", "boktan", "boku", "bokum", "bokça", "bombok", "boner", "boşalmak", "bızır", "cenabet", "cibiliyetsiz", "cibilliyetini", "cibilliyetsiz", "dalaksız", "dallama", "daltassak", "dalyarak", "dalyarrak", "dangalak", "devsol", "dhkp", "diktim", "dildo", "dingil", "dingilini", "dkerim", "domal", "domalan", "domaldı", "domaldın", "domalmak", "domalmış", "domalsın", "domalt", "domaltarak", "domaltmak", "domaltıp", "domaltır", "domaltırım", "domalık", "domalıyor", "dölü", "dönek", "düdük", "eben", "ebeni", "ebenin", "ebeninki", "ebleh", "ecdadini", "ecdadını", "embesil", "fahise", "fahişe", "feriştah", "fuck", "fucker", "fuckin", "fucking", "gavad", "gavat", "gavurun dölü", "geber", "geberik", "gebermek", "gebermiş", "gebertir", "geri zekalı", "gerizekali", "gerizekalı", "gerzek", "gerızekalı", "giberim", "giberler", "gibiş", "gibmek", "goddamn", "godoş", "godumun", "gotelek", "gotlalesi", "gotten", "gotundeki", "gotunden", "gotune", "gotunu", "gotveren", "goyiim", "goyum", "goyyim", "göt", "göt deliği", "göt herif", "göt oğlanı", "göt veren", "göt verir", "götelek", "götlalesi", "götlek", "götoğlanı", "götoş", "götten", "götveren", "götü", "götün", "götüne", "götüne koyim", "götünekoyim", "götünü", "has siktir", "hasiktir", "hassikome", "hassiktir", "hassittir", "haysiyetsiz", "hayvan herif", "hizbullah", "homo", "hödük", "hıyar", "hıyarağası", "ibina", "ibine", "ibinenin", "ibne", "ibnedir", "ibneleri", "ibnelik", "ibneni", "ibnenin", "ibnerator", "ibnesi", "idiot", "idiyot", "ipne", "iserim", "itoğlu it", "işerim", "kafam girsin", "kafasız", "kahpe", "kahpenin", "kahpenin feryadı", "kaltak", "kancik", "kancık", "kanı bozuk", "kappe", "karhane", "kavat", "kaypak", "kazma", "kaşar", "kerhane", "kerhanelerde", "kevase", "kevaşe", "kevvase", "koca göt", "kodumun", "kodumunun", "koduğmun", "koyarm", "koyayım", "koyim", "koyum", "koyyim", "kıro", "laciye boyadım", "lavuk", "liboş", "madafaka", "mal", "malafat", "malak", "manda", "mankafa", "manyak", "memelerini", "moloz", "moron", "motherfucker", "o. çocuğu", "oc", "ocuu", "ocuun", "odun", "orosbucocuu", "orospu", "orospu cocugu", "orospu çocukları", "orospu çocuğu", "orospu çocuğudur", "orospucocugu", "orospudur", "orospular", "orospunun", "orospunun evladı", "orospuydu", "orospuçocuğu", "orostoban", "orostopol", "orrospu", "oruspu", "oruspu çocuğu", "oruspuçocuğu", "ossurduum", "ossurmak", "ossuruk", "osuruk", "otuzbir", "oç", "oğlancı", "pezevek", "pezeven", "pezeveng", "pezevengi", "pezevengin evladı", "pezevenk", "pezo", "pic", "pici", "picler", "pipiş", "pisliktir", "piç", "piç kurusu", "piçin oğlu", "piçler", "pkk", "porno", "pussy", "puşt", "puşttur", "s1kerim", "s1kerm", "s1krm", "sakso", "saksofon", "salaak", "salak", "saxo", "serefsiz", "sevişelim", "sicarsin", "sie", "sik", "sik kırığı", "sikdi", "sikdiğim", "sikecem", "sikem", "siken", "sikenin", "siker", "sikerim", "sikerler", "sikersin", "sikertir", "sikertmek", "sikesen", "sikey", "sikeydim", "sikeyim", "siki", "sikicem", "sikici", "sikien", "sikienler", "sikiiim", "sikiim", "sikiir", "sikiirken", "sikik", "sikildiini", "sikilesice", "sikilmis", "sikilmiş", "sikilsin", "sikim", "sikimde", "sikimden", "sikime", "sikimi", "sikimin", "sikimle", "sikin", "sikinde", "sikinden", "sikine", "sikini", "sikip", "sikisek", "sikisen", "sikiyim", "sikiym", "sikiyorum", "sikiş", "sikişen", "sikişme", "sikkim", "sikko", "sikleri", "sikli", "sikm", "sikmek", "sikmem", "sikmiler", "siksem", "sikseydin", "sikseyidin", "siksin", "siksinler", "siksiz", "siksok", "sikt", "sikti", "siktigimin", "siktigiminin", "siktiim", "siktiimin", "siktiler", "siktim", "siktimin", "siktiminin", "siktir", "siktir et", "siktir git", "siktir lan", "siktir ol git", "siktirgit", "siktirir", "siktiririm", "siktiriyor", "siktirolgit", "siktiğim", "siktiğimin", "siktiğiminin", "sittimin", "sittir", "skcem", "skecem", "skem", "sker", "skerim", "skerm", "skeyim", "skiim", "skik", "skim", "skime", "skmek", "sksin", "sksn", "sksz", "sktiimin", "sktrr", "skyim", "sokam", "sokarim", "sokarm", "sokarım", "sokaym", "sokayım", "sokiim", "soktuğumunun", "sokum", "sokuyum", "sokuş", "soxum", "sperm", "sulaleni", "sülaleni", "sülalenizi", "sürtük", "sütü bozuk", "süzme", "sıçarım", "sıçtığım", "tasak", "tassak", "taşak", "taşşak", "terorist", "terörist", "tipini s.k", "tipinizi s.keyim", "totoş", "vajina", "vajinanı", "veled", "veled i zina", "veledizina", "weledizina", "whore", "xikeyim", "yalama", "yalarım", "yarak", "yaraksız", "yaram", "yarra", "yarraaaa", "yarraak", "yarraam", "yarraamı", "yarragi", "yarragimi", "yarragina", "yarragindan", "yarragm", "yarraimin", "yarrak", "yarram", "yarramin", "yarraminbaşı", "yarramn", "yarran", "yarrana", "yarrağ", "yarrağım", "yarrağımı", "yarrrak", "yavuşak", "yavş", "yavşak", "yavşaktır", "yosma", "yılışık", "zibidi", "zigsin", "zikeyim", "zikiiim", "zikiim", "zikik", "zikim", "ziksiin", "zıkkımım", "çük", "öküz", "şerefsiz", "şirret", "şıllık", "şırfıntı"];
+
+        function kufurVarMi(metin) {
+            const temiz = metin.toLowerCase().trim();
+            return KUFUR_LISTESI.some(function (k) {
+                if (/[^a-zğüşıöçA-ZĞÜŞIÖÇ\s]/.test(k)) {
+                    return temiz.includes(k);
+                }
+                try {
+                    var escaped = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    var regex = new RegExp('(?:^|[\\s,!?\'\".;:()\\[\\]{}<>])' + escaped + '(?=[\\s,!?\'\".;:()\\[\\]{}<>]|$)', 'i');
+                    return regex.test(' ' + temiz + ' ');
+                } catch (e) {
+                    return temiz.includes(k);
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('form').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    var alanlar = this.querySelectorAll('input[type="text"], textarea');
+                    var hata = false;
+                    alanlar.forEach(function (alan) {
+                        if (kufurVarMi(alan.value)) {
+                            hata = true;
+                            alan.style.border = '2px solid red';
+                        } else {
+                            alan.style.border = '';
+                        }
+                    });
+                    if (hata) {
+                        e.preventDefault();
+                        alert('Lütfen uygunsuz ifadeler kullanmayın.');
+                    }
+                });
+            });
+
+            document.querySelectorAll('button').forEach(function (btn) {
+                btn.addEventListener('click', function (e) {
+                    var input = this.closest('div') && this.closest('div').querySelector('input, textarea');
+                    if (input && kufurVarMi(input.value)) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        alert('Lütfen uygunsuz ifadeler kullanmayın.');
+                        input.style.border = '2px solid red';
+                    }
+                });
+            });
+
+            document.querySelectorAll('input[type="text"], textarea').forEach(function (el) {
+                el.addEventListener('input', function () {
+                    if (kufurVarMi(this.value)) {
+                        this.style.border = '2px solid red';
+                    } else {
+                        this.style.border = '';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
